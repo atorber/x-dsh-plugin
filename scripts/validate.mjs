@@ -33,15 +33,14 @@ function gitRemote() {
 
 function pagesUrl(gitUrl) {
   const match = gitUrl === undefined ? undefined : /git\+https:\/\/github\.com\/([^/]+)\/([^/]+?)(?:\.git)?$/.exec(gitUrl)
-  if (match === null || match === undefined) return undefined
+  if (match === undefined || match === null) return undefined
   const owner = match[1].toLowerCase()
-  const host = owner.endsWith('.github') ? `${owner}.io` : `${owner}.github.io`
-  const site = match[1].toLowerCase() === `${owner.toLowerCase()}.github.io` ? '' : `/${match[2]}`
-  return `https://${host}${site}/index.json`
+  const site = match[2].toLowerCase() === `${owner}.github.io` ? '' : `/${match[2]}`
+  return `https://${owner}.github.io${site}/index.json`
 }
 
 async function loadValidator() {
-  const candidates = []
+  const candidates = ['@deepseek-ai/dsh-plugin-market-index']
   if (process.env.DSH_INSTALL_DIR) {
     candidates.push(join(process.env.DSH_INSTALL_DIR, 'node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js'))
   }
@@ -51,11 +50,12 @@ async function loadValidator() {
   } catch {
     // npm is not on PATH; skip the global installation.
   }
-  candidates.push('@deepseek-ai/dsh-plugin-market-index')
   let lastError
   for (const candidate of candidates) {
+    // Absolute (or ./-relative) candidates are file paths; anything else is a bare package name.
+    const isFile = candidate.startsWith('.') || candidate.startsWith('/') || /^[A-Za-z]:[\\/]/.test(candidate)
     try {
-      const module = await import(candidate.startsWith('.') || candidate.includes('/') ? pathToFileURL(candidate).href : candidate)
+      const module = await import(isFile ? pathToFileURL(candidate).href : candidate)
       return { module, from: candidate }
     } catch (error) {
       lastError = error
