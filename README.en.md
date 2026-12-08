@@ -7,6 +7,7 @@ A community plugin index for [DeepSeek Harness](https://deepseek-harness.github.
 | Plugin | Description | Category |
 | --- | --- | --- |
 | [`dsh-china-model-providers`](https://github.com/atorber/dsh-china-model-providers) | A catalogue of Chinese model services (Alibaba Cloud Bailian, Volcengine Ark, Baidu Qianfan, Zhipu, Kimi, SiliconFlow and more) | Models & providers |
+| [`dsh-ctxirang-token-hub`](https://github.com/atorber/dsh-ctxirang-token-hub) | Connects CTYun XingChen Token Plan (personal / enterprise) as selectable DSH models; only an APP Key and an on/off switch to configure | Models & providers |
 | [`@atorber/hitrading`](https://github.com/atorber/dsh-hitrading) | A-share quotes, K-lines, stock analysis and screening; analysis only, never places orders | Finance & trading |
 | [`dsh-model-smart-switch`](https://github.com/atorber/dsh-model-smart-switch) | Switches to configured fallback models, in order, when the selected model's request fails | Models & providers |
 | [`@dsh-pro/dsh-connect-godagent`](https://github.com/atorber/dsh-connect-godagent) | Connects God Agent (gptgod.online) models to DSH with standalone login or the local desktop app session, one provider per billing group | Models & providers |

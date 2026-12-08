@@ -142,6 +142,40 @@
       ]
     },
     {
+      "name": "dsh-ctxirang-token-hub",
+      "title": {
+        "en": "XingChen TokenHub",
+        "zh": "星辰TokenHub"
+      },
+      "description": {
+        "en": "Provides Token Plan Personal / Enterprise as selectable DSH models. Configure an APP Key per plan and toggle each plan on or off on this settings page — no other settings required. Both plans use the gateway https://ai.ctaigw.cn/coding/v1 (OpenAI-compatible) with models: deepseek-v4.1-flash-1017, minimax-m3, kimi-k2.6, glm-5.1, glm-5.2, deepseek-v4-flash-0731-new, deepseek-v4-pro-0813, glm-5.3, ctyun-smart-router.",
+        "zh": "将 Token Plan 个人版 / 企业版接入为 DSH 可选模型。只需在本设置页为每个套餐填入 APP Key 并控制是否启用，无需其他配置。两个套餐均使用网关 https://ai.ctaigw.cn/coding/v1（OpenAI 兼容协议），模型：deepseek-v4.1-flash-1017、minimax-m3、kimi-k2.6、glm-5.1、glm-5.2、deepseek-v4-flash-0731-new、deepseek-v4-pro-0813、glm-5.3、ctyun-smart-router。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iLTIgLTEwLjc1IDQ4LjUgNDguNSIgZmlsbD0ibm9uZSI+PHJlY3QgeD0iLTIiIHk9Ii0xMC43NSIgd2lkdGg9IjQ4LjUiIGhlaWdodD0iNDguNSIgcng9IjEwIiBmaWxsPSIjREYwNDI4IiBmaWxsLW9wYWNpdHk9IjAuMDciLz48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTI4Ljc4MzkgMy42NDA5MUMzMi4yNzE3IDIuOTQyNjMgMzUuNzk0MiA0Ljc5Mjk5IDM3LjExNzMgOC4wMzY0N1Y4LjAzNzE2QzQxLjM4NjYgOS4wOTMxMyA0NC41NDU1IDEyLjg3MjEgNDQuNTQzNiAxNy4zNzQ1QzQ0LjU0MTUgMjIuNjkxNCA0MC4xMzE4IDI3LjAwMjEgMzQuNjg1OCAyN0MzMC41Nzk1IDI2Ljk5ODQgMjcuMDYyNiAyNC41NDM2IDI1LjU4NiAyMS4wNTUyQzI1LjEzMTUgMTkuOTk1NSAyNC44NzEgMTguODM2MiAyNC44NDYgMTcuNjIxOEwyMi4zNTMxIDE3LjYyMDhDMjIuMTgwMyAxNy42MjA4IDIyLjA5MzggMTcuNDE2NSAyMi4yMTYgMTcuMjk3MkwyNy4yODg5IDEyLjM0MzVDMjcuMzgzNyAxMi4yNTEgMjcuNTM3IDEyLjI1MSAyNy42MzE4IDEyLjM0MzVMMzIuNzA1NCAxNy4zMDA4QzMyLjgyNzYgMTcuNDIwMiAzMi43NDA5IDE3LjYyNDUgMzIuNTY4MSAxNy42MjQ1TDI5LjkzNSAxNy42MjM2QzMwLjAyMTUgMTguMjMyMSAzMC4yMTUxIDE4LjgzNTkgMzAuNTM2MSAxOS40MDY0QzMxLjk3MjkgMjEuOTU4OSAzNS4yODk3IDIyLjg1OTkgMzcuODc2IDIxLjM2ODZDNDAuMTM0OCAyMC4wNjYzIDQxLjA4OTggMTcuMjQ0NCA0MC4wNTk0IDE0Ljg4NzhDMzguOTgwOSAxMi40MjEzIDM2LjI0ODMgMTEuMjU4NSAzMy43NzYgMTEuOTE4MkMzNC4yODk0IDEwLjMxIDMzLjYwMzEgOC41MTYwNyAzMi4wMzkyIDcuNjU5NkMzMC40NzUzIDYuODAzMTMgMjguNTUxMiA3LjE2ODEzIDI3LjQxNTcgOC40MzU0OUwyNy40MTQ4IDguNDM1MjlMMjcuNDEzOSA4LjQzNTI2QzI2LjE1NDQgNS41MDMxMyAyMy4wMjk2IDMuNjA5NjMgMTkuNjM2NCA0LjAwMDY2QzE1Ljk3NDIgNC40MjI1IDEzLjI0OTYgNy4zNjgzMyAxMy4wNDMzIDEwLjg0NTFDMTEuMjE2OSA5Ljg4NDc4IDguOTA4OTYgOS44NTgwNyA2Ljk1ODQ3IDExLjA4OEM0Ljc4NzcgMTIuNDU2NyAzLjc2MiAxNS4xMjA2IDQuNDc4NDMgMTcuNTQ2MkM1LjI2MTE5IDIwLjE5NjYgNy42Nzg0IDIxLjc4NTIgMTAuMjE4NyAyMS43ODY4TDIzLjQ5NTggMjEuNzkxOEMyMy41OTcgMjEuNzkxOCAyMy42ODc0IDIxLjg1MTQgMjMuNzI3MSAyMS45NDI0QzI0LjM0NzggMjMuMzYyMSAyNS4yNDcxIDI0LjYzNzIgMjYuMzU5MiAyNS43MDA5QzI2LjQ1OCAyNS43OTUyIDI2LjM5MzEgMjUuOTU2NiAyNi4yNTUgMjUuOTU2NkwxMC4yMjU1IDI1Ljk1MDRMMTAuMjE5MiAyNS45NTA2TDEwLjIxMjkgMjUuOTUwOUM0LjU3MjU2IDI1Ljk0ODggLTAuMDAyMTAwODggMjEuNDc0NSA3LjIzODE4ZS0wNyAxNS45NjI5QzAuMDAyMTAzNzggMTAuNDQ2MSA0LjU4MDUgNS45ODA0NSAxMC4yMjA4IDUuOTgyNzNIMTAuMjM2MkMxMi4xMzk4IDIuNDI1MzcgMTUuOTU1NSAtMC4wMDE1OTYzMSAyMC4zNDggNy44Nzc3NWUtMDdDMjMuNjkyMyAwLjAwMTM3MTIgMjYuNjk4NiAxLjQwNjYgMjguNzgzOSAzLjY0MDkxWiIgZmlsbD0iI0RGMDQyOCIvPjwvc3ZnPgo=",
+      "homepage": "https://github.com/atorber/dsh-ctxirang-token-hub#readme",
+      "repository": {
+        "url": "https://github.com/atorber/dsh-ctxirang-token-hub"
+      },
+      "metadata": {
+        "github_stars": 0,
+        "category": "models",
+        "labels": [
+          "china-models"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.3.0",
+          "publishTimestamp": 1796718977,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-ctxirang-token-hub",
+            "commit": "91f60ce9d6b864d9e1b29cde01b18080cd3a4785"
+          }
+        }
+      ]
+    },
+    {
       "name": "@atorber/hitrading",
       "title": {
         "en": "HiTrading A-share assistant",

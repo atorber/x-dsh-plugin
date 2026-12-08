@@ -1,0 +1,10 @@
+# 插件描述文件：一个插件一个文件。repository 必填；其余字段可选。
+#   repository  插件仓库（https://github.com/<owner>/<repo>），根目录 package.json 需声明 dsh.bundle
+#   category    归入 market.config.yml 中声明的分类
+#   labels      market.config.yml 中声明的标签列表
+#   title / description  市场里显示的名称与简介（string 或 {en, zh}）；不写则取插件仓库自身的 locale 与 package.json
+# 本插件的名称与简介取自仓库自身的 locale/en.json、locale/zh.json，故不重复声明。
+repository: https://github.com/atorber/dsh-ctxirang-token-hub
+category: models
+labels:
+  - china-models

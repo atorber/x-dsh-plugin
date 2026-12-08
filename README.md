@@ -7,6 +7,7 @@
 | 插件 | 说明 | 分类 |
 | --- | --- | --- |
 | [`dsh-china-model-providers`](https://github.com/atorber/dsh-china-model-providers) | 阿里云百炼、火山方舟、百度千帆、智谱、Kimi、硅基流动等国内大模型服务商接入目录 | 模型接入 |
+| [`dsh-ctxirang-token-hub`](https://github.com/atorber/dsh-ctxirang-token-hub) | 将天翼云星辰 Token Plan（个人版 / 企业版）接入为 DSH 可选模型，只需填写 APP Key 并启用 | 模型接入 |
 | [`@atorber/hitrading`](https://github.com/atorber/dsh-hitrading) | A股行情、K线、个股分析与选股助手（纯分析，不下单） | 金融交易 |
 | [`dsh-model-smart-switch`](https://github.com/atorber/dsh-model-smart-switch) | 当前模型请求失败时按配置顺序自动切换到备选模型 | 模型接入 |
 | [`@dsh-pro/dsh-connect-godagent`](https://github.com/atorber/dsh-connect-godagent) | 将 God Agent（gptgod.online）的模型接入 DSH，支持独立登录或复用桌面端登录态，按计费分组注册模型 | 模型接入 |
