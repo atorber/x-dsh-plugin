@@ -1,0 +1,279 @@
+{
+  "format": 1,
+  "title": {
+    "en": "x-dsh-plugin",
+    "zh": "x-dsh-plugin 插件索引"
+  },
+  "description": {
+    "en": "A community plugin index for DeepSeek Harness maintained by atorber: A-share trading, China model providers and model failover.",
+    "zh": "atorber 维护的 DeepSeek Harness 社区插件索引：A股行情交易、国内大模型接入、模型故障切换。"
+  },
+  "metadata": {
+    "categories": {
+      "finance": {
+        "title": {
+          "en": "Finance & trading",
+          "zh": "金融交易"
+        }
+      },
+      "models": {
+        "title": {
+          "en": "Models & providers",
+          "zh": "模型接入"
+        }
+      }
+    },
+    "labels": {
+      "a-share": {
+        "title": {
+          "en": "A-share",
+          "zh": "A股"
+        }
+      },
+      "china-models": {
+        "title": {
+          "en": "China model providers",
+          "zh": "国内大模型"
+        }
+      },
+      "failover": {
+        "title": {
+          "en": "Model failover",
+          "zh": "模型故障切换"
+        }
+      }
+    },
+    "sortKeys": {
+      "github_stars": {
+        "title": {
+          "en": "GitHub stars",
+          "zh": "GitHub star 数"
+        },
+        "order": "desc"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "@atorber/hitrading",
+      "title": {
+        "en": "HiTrading A-share assistant",
+        "zh": "HiTrading A股助手"
+      },
+      "description": {
+        "en": "A-share quotes, K-lines, stock analysis, and screening; analysis only, never orders trades.",
+        "zh": "A股行情、K线、个股分析与选股助手，纯分析不下单，结果仅供参考。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPCEtLSBB6IKh57qi5rao57u/6LeM6LaL5Yq/5Zu+5qCH77ya5LiJ5qC5S+e6vyArIOS4iuWNh+i2i+WKv+e6vyAtLT4KICA8cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iNTIiIGhlaWdodD0iNTIiIHJ4PSIxMCIgZmlsbD0iIzFhMWEyZSIvPgogIDwhLS0g5LiK5Y2H6LaL5Yq/57q/IC0tPgogIDxwb2x5bGluZSBwb2ludHM9IjE0LDQ0IDMwLDM0IDQ0LDIyIDU0LDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNlNjM5NDYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSDkuInmoLlL57q/77yI5a6e5L2TK+W9see6v++8ie+8jOS4u+S9k+e6ouiJsuihqOS4iua2qCAtLT4KICA8ZyBzdHJva2U9IiNlNjM5NDYiIHN0cm9rZS13aWR0aD0iMiI+CiAgICA8bGluZSB4MT0iMjIiIHkxPSIyNiIgeDI9IjIyIiB5Mj0iNDYiLz4KICAgIDxsaW5lIHgxPSIzMiIgeTE9IjE4IiB4Mj0iMzIiIHkyPSI0MCIvPgogICAgPGxpbmUgeDE9IjQyIiB5MT0iMTIiIHgyPSI0MiIgeTI9IjMwIi8+CiAgPC9nPgogIDxnIGZpbGw9IiNlNjM5NDYiPgogICAgPHJlY3QgeD0iMTgiIHk9IjMwIiB3aWR0aD0iOCIgaGVpZ2h0PSIxMCIgcng9IjEiLz4KICAgIDxyZWN0IHg9IjI4IiB5PSIyMiIgd2lkdGg9IjgiIGhlaWdodD0iMTIiIHJ4PSIxIi8+CiAgICA8cmVjdCB4PSIzOCIgeT0iMTUiIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIiByeD0iMSIvPgogIDwvZz4KICA8IS0tIOS4gOaguee7v+iJsumYtOe6vyAtLT4KICA8ZyBzdHJva2U9IiMyYTlkOGYiIHN0cm9rZS13aWR0aD0iMiI+PGxpbmUgeDE9IjUwIiB5MT0iMTAiIHgyPSI1MCIgeTI9IjI2Ii8+PC9nPgogIDxnIGZpbGw9IiMyYTlkOGYiPjxyZWN0IHg9IjQ3IiB5PSIxMiIgd2lkdGg9IjYiIGhlaWdodD0iNyIgcng9IjEiLz48L2c+Cjwvc3ZnPg==",
+      "author": "atorber",
+      "homepage": "https://github.com/atorber/dsh-hitrading#readme",
+      "repository": {
+        "url": "https://github.com/atorber/dsh-hitrading"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh",
+          "deepseek-harness",
+          "cordis",
+          "cordis-plugin",
+          "plugin",
+          "a-share",
+          "stock",
+          "quant",
+          "trading",
+          "hitrading"
+        ],
+        "github_stars": 1,
+        "category": "finance",
+        "labels": [
+          "a-share"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.5.0",
+          "publishTimestamp": 1796703482,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-hitrading",
+            "commit": "0b3648f6abd4d2273072251581b00f116f9689cb"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <1.0.0-0"
+          }
+        },
+        {
+          "version": "1.4.0",
+          "publishTimestamp": 1796202205,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-hitrading",
+            "commit": "be6353d76090b413965dc38c3e853653cfb0a06c"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <1.0.0-0"
+          }
+        },
+        {
+          "version": "1.3.1",
+          "publishTimestamp": 1796177344,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-hitrading",
+            "commit": "5340159271218fafb1fe6e2c1dd5d464598fcb2a"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <1.0.0-0"
+          }
+        },
+        {
+          "version": "1.3.0",
+          "publishTimestamp": 1796115249,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-hitrading",
+            "commit": "d65f081bb9b9eb2ef53d0380640a91318e92b94c"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <1.0.0-0"
+          }
+        },
+        {
+          "version": "1.2.0",
+          "publishTimestamp": 1796109992,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-hitrading",
+            "commit": "abcae95d710bcc68b21a069aee38e49c5d482bbb"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <1.0.0-0"
+          }
+        },
+        {
+          "version": "1.1.1",
+          "publishTimestamp": 1795350008,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-hitrading",
+            "commit": "a3fad1c79be3267b66687502e726415c2aed2dc7"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <1.0.0-0"
+          }
+        },
+        {
+          "version": "1.1.0",
+          "publishTimestamp": 1795345254,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-hitrading",
+            "commit": "dbf389f5e4665f38654e99432bbdefd4f3561b56"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <1.0.0-0"
+          }
+        },
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1794222215,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-hitrading",
+            "commit": "504466180052ccde991a8cab6fb68065ffe554d9"
+          },
+          "engines": {
+            "dsh": "^0.2.2-rc.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-china-model-providers",
+      "title": {
+        "en": "China model providers",
+        "zh": "中国模型提供商"
+      },
+      "description": {
+        "en": "A catalogue of Chinese model services (Alibaba Cloud Bailian, Volcengine Ark, Baidu Qianfan, Zhipu, Kimi, SiliconFlow and more) in Settings. Adding one writes a normal model provider, so it appears with an API-key card under Settings → Models.",
+        "zh": "在设置里提供中国主流大模型服务商的接入目录（阿里云百炼、火山方舟、百度千帆、智谱、Kimi、硅基流动等）。接入后即为普通模型提供商，在「设置 → 模型」里带 API 密钥卡片出现。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuS4reWbveaooeWei+aPkOS+m+WVhiI+CiAgPGcgZmlsbD0iI0MzNTQ0MCI+CiAgICA8cGF0aCBkPSJNMTggNCAyOS4yNSAxMC41IDI0IDEzLjU1IDE4IDEwLjEgMTIgMTMuNTUgNi43NSAxMC41WiIvPgogICAgPHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoMTIwIDE4IDE4KSIgZD0iTTE4IDQgMjkuMjUgMTAuNSAyNCAxMy41NSAxOCAxMC4xIDEyIDEzLjU1IDYuNzUgMTAuNVoiLz4KICAgIDxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDI0MCAxOCAxOCkiIGQ9Ik0xOCA0IDI5LjI1IDEwLjUgMjQgMTMuNTUgMTggMTAuMSAxMiAxMy41NSA2Ljc1IDEwLjVaIi8+CiAgPC9nPgo8L3N2Zz4K",
+      "repository": {
+        "url": "https://github.com/atorber/dsh-china-model-providers"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh",
+          "deepseek-harness",
+          "dsh-plugin",
+          "model-provider",
+          "china",
+          "maas"
+        ],
+        "github_stars": 0,
+        "category": "models",
+        "labels": [
+          "china-models"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1796531918,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-china-model-providers",
+            "commit": "09bf7aaa1f777cee7ad60c1728e73ead22df616a"
+          },
+          "engines": {
+            "dsh": "^0.2.3-alpha.3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-model-smart-switch",
+      "title": {
+        "en": "Model smart switch",
+        "zh": "模型智能切换"
+      },
+      "description": {
+        "en": "Switches to configured fallback models, in order, when the selected model's request fails, then continues the turn.",
+        "zh": "当前选中的模型请求失败时，按配置顺序自动切换到备选模型并继续生成；支持配置多个备选模型。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2Ij4KICA8cmVjdCB4PSIzIiB5PSI2IiB3aWR0aD0iMTgiIGhlaWdodD0iMTAiIHJ4PSIyIiBmaWxsPSIjNGY2ZWY3Ii8+CiAgPHJlY3QgeD0iMTUiIHk9IjIwIiB3aWR0aD0iMTgiIGhlaWdodD0iMTAiIHJ4PSIyIiBmaWxsPSIjMjJjNTVlIi8+CiAgPHBhdGggZD0iTTIzIDExaDVtMCAwLTIuNS0yLjVNMjggMTFsLTIuNSAyLjUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMTMgMjVIOG0wIDAgMi41LTIuNU04IDI1bDIuNSAyLjUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiLz4KPC9zdmc+Cg==",
+      "repository": {
+        "url": "https://github.com/atorber/dsh-model-smart-switch"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh",
+          "deepseek-harness",
+          "dsh-plugin",
+          "model-fallback",
+          "failover"
+        ],
+        "github_stars": 0,
+        "category": "models",
+        "labels": [
+          "failover"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.11.0",
+          "publishTimestamp": 1796470202,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-model-smart-switch",
+            "commit": "0bfaefe7b3980fe88c5c52c11eba2230e1ce8878"
+          },
+          "engines": {
+            "dsh": "^0.2.3-alpha.3"
+          }
+        }
+      ]
+    }
+  ]
+}

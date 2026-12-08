@@ -1,0 +1,45 @@
+name: Update plugin index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - plugins.txt
+      - market.config.json
+      - scripts/**
+      - .github/workflows/update-index.yml
+  schedule:
+    # Every Monday 02:00 UTC; picks up new release tags of the listed repositories.
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate index
+        run: node scripts/generate.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Validate index with the DSH format validator
+        run: |
+          npm install --no-save --no-package-lock @deepseek-ai/dsh-plugin-market-index@0.2.3-alpha.3
+          node scripts/validate.mjs --url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/index.json"
+      - name: Commit regenerated index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json icons
+          if git diff --cached --quiet; then
+            echo "index unchanged"
+          else
+            git commit -m "chore: regenerate plugin index"
+            git push
+          fi

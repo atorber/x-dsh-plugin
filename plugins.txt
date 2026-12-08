@@ -1,0 +1,7 @@
+# x-dsh-plugin 索引来源
+# 每行一个 GitHub 仓库 URL（https://github.com/<owner>/<repo>）。空行与以 # 开头的行会被忽略。
+# 仓库根目录的 package.json 必须声明 dsh.bundle，且不能设置 "private": true。
+# 发布版本来自 vX.Y.Z / X.Y.Z / <包名>@X.Y.Z 标签，以及默认分支的当前版本。
+https://github.com/atorber/dsh-hitrading
+https://github.com/atorber/dsh-china-model-providers
+https://github.com/atorber/dsh-model-smart-switch

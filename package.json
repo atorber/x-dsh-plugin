@@ -1,0 +1,18 @@
+{
+  "name": "x-dsh-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A DSH (DeepSeek Harness) plugin market index maintained by atorber",
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/generate.mjs && node scripts/validate.mjs"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atorber/x-dsh-plugin.git"
+  },
+  "keywords": ["dsh", "deepseek-harness", "plugin-market", "plugin-index"]
+}
