@@ -1,0 +1,15 @@
+# 插件描述文件：一个插件一个文件。repository 必填；其余字段可选。
+#   repository  插件仓库（https://github.com/<owner>/<repo>），根目录 package.json 需声明 dsh.bundle
+#   category    归入 market.config.yml 中声明的分类
+#   labels      market.config.yml 中声明的标签列表
+#   title / description  市场里显示的名称与简介（string 或 {en, zh}）；不写则取插件仓库自身的 locale 与 package.json
+repository: https://github.com/atorber/dsh-connect-godagent
+category: models
+labels:
+  - china-models
+title:
+  en: God Agent models
+  zh: GodAgent 模型接入
+description:
+  en: "Connects God Agent (gptgod.online) chat models to DSH with standalone login (QR code, web short code, email and password, or API key) or by reusing the local desktop app session; registers one OpenAI-compatible provider per billing group and shows each group's multiplier."
+  zh: "将 God Agent（gptgod.online）的聊天模型接入 DSH：可独立登录（扫码、网页短码、邮箱密码或 API Key），也可复用本机桌面端登录态；按计费分组注册 OpenAI 兼容模型并显示各组倍率。"

@@ -99,6 +99,49 @@
       ]
     },
     {
+      "name": "@dsh-pro/dsh-connect-godagent",
+      "title": {
+        "en": "God Agent models",
+        "zh": "GodAgent 模型接入"
+      },
+      "description": {
+        "en": "Connects God Agent (gptgod.online) chat models to DSH with standalone login (QR code, web short code, email and password, or API key) or by reusing the local desktop app session; registers one OpenAI-compatible provider per billing group and shows each group's multiplier.",
+        "zh": "将 God Agent（gptgod.online）的聊天模型接入 DSH：可独立登录（扫码、网页短码、邮箱密码或 API Key），也可复用本机桌面端登录态；按计费分组注册 OpenAI 兼容模型并显示各组倍率。"
+      },
+      "homepage": "https://github.com/atorber/dsh-connect-godagent#readme",
+      "repository": {
+        "url": "https://github.com/atorber/dsh-connect-godagent"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh",
+          "deepseek-harness",
+          "dsh-plugin",
+          "gptgod",
+          "god-agent"
+        ],
+        "github_stars": 0,
+        "category": "models",
+        "labels": [
+          "china-models"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.2",
+          "publishTimestamp": 1796559824,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-connect-godagent",
+            "commit": "70977bd0dd47d872bc7b7299ea27703e8fb749c7"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1"
+          }
+        }
+      ]
+    },
+    {
       "name": "@atorber/hitrading",
       "title": {
         "en": "HiTrading A-share assistant",
