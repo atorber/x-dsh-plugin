@@ -1,0 +1,86 @@
+name: Build and deploy plugin index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - plugins/**
+      - market.config.yml
+      - scripts/**
+      - package.json
+      - package-lock.json
+      - .github/workflows/index.yml
+  pull_request:
+    paths:
+      - plugins/**
+      - market.config.yml
+      - scripts/**
+      - package.json
+      - package-lock.json
+      - .github/workflows/index.yml
+  schedule:
+    # Every Monday 02:00 UTC; picks up new release tags of the listed plugin repositories.
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# One deployment at a time; a queued run waits instead of cancelling a deployment in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Generate index.json from plugins/*.yml
+        run: node scripts/generate.mjs --retries 5
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Validate index with the DSH format validator
+        run: node scripts/validate.mjs --git-url "git+https://github.com/${{ github.repository }}.git"
+      - name: Commit regenerated index
+        # Keeps index.json on the default branch current for Git index sources; the commit is
+        # skipped when nothing changed and never triggers another build ([skip ci]).
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          if [ -d icons ]; then git add icons; fi
+          if git diff --cached --quiet; then
+            echo "index unchanged"
+          else
+            git commit -m "chore: regenerate index [skip ci]"
+            git push
+          fi
+      - name: Assemble Pages site
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p site
+          cp index.json site/
+          if [ -d icons ]; then cp -r icons site/; fi
+          touch site/.nojekyll
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        if: github.event_name != 'pull_request'
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Index URL
+        if: github.event_name != 'pull_request'
+        run: echo "::notice title=Plugin index published::${{ steps.deployment.outputs.page_url }}index.json"

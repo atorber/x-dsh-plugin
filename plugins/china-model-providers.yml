@@ -1,0 +1,15 @@
+# 插件描述文件：一个插件一个文件。repository 必填；其余字段可选。
+#   repository  插件仓库（https://github.com/<owner>/<repo>），根目录 package.json 需声明 dsh.bundle
+#   category    归入 market.config.yml 中声明的分类
+#   labels      market.config.yml 中声明的标签列表
+#   title / description  市场里显示的名称与简介（string 或 {en, zh}）；不写则取插件仓库自身的 locale 与 package.json
+repository: https://github.com/atorber/dsh-china-model-providers
+category: models
+labels:
+  - china-models
+title:
+  en: China model providers
+  zh: 中国模型提供商
+description:
+  en: "A catalogue of Chinese model services (Alibaba Cloud Bailian, Volcengine Ark, Baidu Qianfan, Zhipu, Kimi, SiliconFlow and more) in Settings. Adding one writes a normal model provider, so it appears with an API-key card under Settings → Models."
+  zh: "在设置里提供中国主流大模型服务商的接入目录（阿里云百炼、火山方舟、百度千帆、智谱、Kimi、硅基流动等）。接入后即为普通模型提供商，在「设置 → 模型」里带 API 密钥卡片出现。"

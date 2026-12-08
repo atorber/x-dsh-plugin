@@ -1,0 +1,32 @@
+# 索引级配置：标题、简介、分类与标签。每个插件的归类写在其 plugins/*.yml 描述文件里。
+title:
+  en: x-dsh-plugin
+  zh: x-dsh-plugin 插件索引
+description:
+  en: "A community plugin index for DeepSeek Harness maintained by atorber: A-share trading, China model providers and model failover."
+  zh: "atorber 维护的 DeepSeek Harness 社区插件索引：A股行情交易、国内大模型接入、模型故障切换。"
+
+metadata:
+  # 分类与标签：id → 显示名。插件的 category / labels 必须在这里声明后才能使用。
+  categories:
+    finance:
+      title:
+        en: Finance & trading
+        zh: 金融交易
+    models:
+      title:
+        en: Models & providers
+        zh: 模型接入
+  labels:
+    a-share:
+      title:
+        en: A-share
+        zh: A股
+    china-models:
+      title:
+        en: China model providers
+        zh: 国内大模型
+    failover:
+      title:
+        en: Model failover
+        zh: 模型故障切换

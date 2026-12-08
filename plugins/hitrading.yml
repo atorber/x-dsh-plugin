@@ -1,0 +1,15 @@
+# 插件描述文件：一个插件一个文件。repository 必填；其余字段可选。
+#   repository  插件仓库（https://github.com/<owner>/<repo>），根目录 package.json 需声明 dsh.bundle
+#   category    归入 market.config.yml 中声明的分类
+#   labels      market.config.yml 中声明的标签列表
+#   title / description  市场里显示的名称与简介（string 或 {en, zh}）；不写则取插件仓库自身的 locale 与 package.json
+repository: https://github.com/atorber/dsh-hitrading
+category: finance
+labels:
+  - a-share
+title:
+  en: HiTrading A-share assistant
+  zh: HiTrading A股助手
+description:
+  en: "A-share quotes, K-lines, stock analysis, and screening; analysis only, never orders trades."
+  zh: "A股行情、K线、个股分析与选股助手，纯分析不下单，结果仅供参考。"

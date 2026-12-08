@@ -4,10 +4,17 @@
   "private": true,
   "description": "A DSH (DeepSeek Harness) plugin market index maintained by atorber",
   "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "validate": "node scripts/validate.mjs",
     "build": "node scripts/generate.mjs && node scripts/validate.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-plugin-market-index": "0.2.3-alpha.3",
+    "yaml": "^2.9.1"
   },
   "license": "MIT",
   "repository": {

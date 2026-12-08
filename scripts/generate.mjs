@@ -1,35 +1,39 @@
 #!/usr/bin/env node
 /**
- * Generate a DSH plugin market index (format 1) from a list of GitHub repositories.
+ * Generate a DSH plugin market index (format 1) from per-plugin description files.
  *
- * Reads `plugins.txt` (one `https://github.com/<owner>/<repo>` URL per line; blank lines and
- * lines starting with `#` are ignored), resolves each repository's release tags
+ * Every `plugins/*.yml` file describes one plugin: its `repository` (a GitHub URL), the market
+ * `category` and `labels` to file it under, and optional `title` / `description` overrides. The
+ * generator resolves each repository's release tags
  * (`vX.Y.Z`, `X.Y.Z`, `<name>@X.Y.Z`) and default branch through the GitHub REST API, and
  * writes `index.json` plus, for icons above the inline threshold, `icons/<package>.<ext>`
  * next to it.
  *
  * Display fields come from the highest listed version's manifest and `locale/*.json`, mirroring
- * the reference generator in deepseek-harness (`apps/plugin-market-generator`). `engines.dsh`
- * is copied from the manifest or, when absent, derived from the manifest's `@deepseek-ai/dsh*`
- * peerDependencies ranges, which is what DSH checks at install time.
+ * the reference generator in deepseek-harness (`apps/plugin-market-generator`), unless a
+ * description file overrides them. `engines.dsh` is copied from the manifest or, when absent,
+ * derived from the manifest's `@deepseek-ai/dsh*` peerDependencies ranges, which is what DSH
+ * checks at install time.
  *
  * Only GitHub repositories whose root package.json declares `dsh.bundle` are listed. Requires
- * Node.js 18+; no dependencies. Set GITHUB_TOKEN (or run `gh auth login`) to raise the API rate
+ * Node.js 18+ and the `yaml` package (`npm install`). Set GITHUB_TOKEN (or run `gh auth login`) to raise the API rate
  * limit and to collect GitHub star counts. The token is sent only as an Authorization header
  * and is never written to the output.
  *
- * Exit status: 0 when every source was read; 1 when some source failed (the output still lists
- * the sources that succeeded); 2 for invalid arguments or lists.
+ * Exit status: 0 when every repository was read and the index was written; 1 when some
+ * repository could not be read (nothing is written, so a transient network failure never
+ * produces a partial index); 2 for invalid arguments, files or configuration.
  */
 import { execFileSync } from 'node:child_process'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { parse as parseYaml } from 'yaml'
 
 const DEFAULTS = {
-  input: 'plugins.txt',
+  plugins: 'plugins',
   output: 'index.json',
-  config: 'market.config.json',
+  config: 'market.config.yml',
   inlineIconBytes: 16 * 1024,
   concurrency: 3,
   timeoutMs: 30_000,
@@ -53,6 +57,10 @@ const TAG_VERSION = /^(?:v|(.*@))?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)((?:-[
 const COMMIT_SHA = /^[0-9a-f]{40}$/
 const WORKSPACE_RANGES = new Set(['workspace:^', 'workspace:~', 'workspace:*'])
 const DSH_PEER = /^@deepseek-ai\/dsh(?:-.+)?$/
+/** Fields allowed in a plugin description file. */
+const SPEC_FIELDS = new Set(['repository', 'category', 'labels', 'title', 'description'])
+/** Fields allowed in the index configuration file. */
+const CONFIG_FIELDS = new Set(['title', 'description', 'metadata'])
 
 // ---------------------------------------------------------------------------
 // Small helpers
@@ -76,7 +84,7 @@ function parseArgs(argv) {
     }
     switch (arg) {
       case '--input':
-        options.input = readValue(arg)
+        options.plugins = readValue(arg)
         break
       case '--output':
         options.output = readValue(arg)
@@ -117,9 +125,9 @@ function parseArgs(argv) {
             'Usage: node scripts/generate.mjs [options]',
             '',
             'Options:',
-            `  --input <file>             Source list (default: ${DEFAULTS.input})`,
+            `  --input <dir>              Directory of plugin description files (default: ${DEFAULTS.plugins})`,
             `  --output <file>            Index file (default: ${DEFAULTS.output})`,
-            `  --config <file>            Market title, categories, labels, per-plugin metadata (default: ${DEFAULTS.config})`,
+            `  --config <file>            Index title, description, categories and labels (default: ${DEFAULTS.config})`,
             `  --inline-icon-bytes <n>    Icons up to n bytes are embedded as data: URLs (default: ${DEFAULTS.inlineIconBytes}, max ${MAX_INLINE_ICON_BYTES})`,
             `  --concurrency <n>          Repositories read in parallel (default: ${DEFAULTS.concurrency})`,
             `  --timeout-ms <n>           Request timeout (default: ${DEFAULTS.timeoutMs})`,
@@ -300,16 +308,68 @@ function parseSource(line) {
   }
 }
 
-async function loadSources(path) {
-  const text = await readFile(path, 'utf8')
-  const sources = []
-  for (const raw of text.split(/\r?\n/)) {
-    const line = raw.trim()
-    if (line === '' || line.startsWith('#')) continue
-    sources.push(parseSource(line))
+/** LocalizedText override: a non-empty string, or an object of non-empty strings that has `en`. */
+function localizedOverride(value, label) {
+  const isText = (item) => typeof item === 'string' && item.trim() !== ''
+  if (isText(value)) return value
+  if (isObject(value) && isText(value.en) && Object.values(value).every(isText)) return value
+  fail(`${label} must be a non-empty string or an object of non-empty strings with an "en" entry`)
+}
+
+/** One parsed plugin description file. */
+function parseSpec(path, document) {
+  if (!isObject(document)) fail(`${path} must be a YAML mapping`)
+  const unknown = Object.keys(document).filter((key) => !SPEC_FIELDS.has(key))
+  if (unknown.length > 0) fail(`${path}: unknown field(s) ${unknown.map((key) => JSON.stringify(key)).join(', ')}`)
+  if (typeof document.repository !== 'string' || document.repository.trim() === '') {
+    fail(`${path}: "repository" must be the plugin's https://github.com/<owner>/<repo> URL`)
   }
-  if (sources.length === 0) fail(`${path} lists no sources`)
-  return sources
+  const category = document.category
+  if (category !== undefined && (typeof category !== 'string' || category.trim() === '')) {
+    fail(`${path}: "category" must be a non-empty string`)
+  }
+  const labels = document.labels
+  if (labels !== undefined && (!Array.isArray(labels) || labels.some((label) => typeof label !== 'string' || label.trim() === ''))) {
+    fail(`${path}: "labels" must be a list of non-empty strings`)
+  }
+  return {
+    file: path,
+    ...parseSource(document.repository.trim()),
+    category,
+    labels: labels === undefined ? undefined : [...new Set(labels)],
+    title: document.title === undefined ? undefined : localizedOverride(document.title, `${path}: "title"`),
+    description: document.description === undefined ? undefined : localizedOverride(document.description, `${path}: "description"`),
+  }
+}
+
+/** Every plugin description file in `dir`, in file-name order. */
+async function loadSpecs(dir) {
+  let entries
+  try {
+    entries = await readdir(dir)
+  } catch (error) {
+    if (error.code === 'ENOENT') fail(`${dir} does not exist; it must hold one YAML file per plugin`)
+    throw error
+  }
+  const files = entries.filter((entry) => /\.ya?ml$/.test(entry)).sort()
+  if (files.length === 0) fail(`${dir} holds no .yml or .yaml plugin files`)
+  const specs = []
+  const seen = new Map()
+  for (const file of files) {
+    const path = join(dir, file)
+    let document
+    try {
+      document = parseYaml(await readFile(path, 'utf8'))
+    } catch (error) {
+      fail(`${path}: ${error.message}`)
+    }
+    const spec = parseSpec(path, document)
+    const other = seen.get(spec.web)
+    if (other !== undefined) fail(`${path} and ${other} describe the same repository ${spec.web}`)
+    seen.set(spec.web, path)
+    specs.push(spec)
+  }
+  return specs
 }
 
 async function loadConfig(path) {
@@ -320,8 +380,15 @@ async function loadConfig(path) {
     if (error.code === 'ENOENT') return {}
     throw error
   }
-  const config = JSON.parse(text)
-  if (typeof config !== 'object' || config === null || Array.isArray(config)) fail(`${path} must be a JSON object`)
+  let config
+  try {
+    config = parseYaml(text)
+  } catch (error) {
+    fail(`${path}: ${error.message}`)
+  }
+  if (!isObject(config)) fail(`${path} must be a YAML mapping`)
+  const unknown = Object.keys(config).filter((key) => !CONFIG_FIELDS.has(key))
+  if (unknown.length > 0) fail(`${path}: unknown field(s) ${unknown.map((key) => JSON.stringify(key)).join(', ')}`)
   return config
 }
 
@@ -608,24 +675,28 @@ async function collectRepository(github, source, options) {
 // Index assembly
 // ---------------------------------------------------------------------------
 
-/** Metadata overrides from the config, restricted to declared categories and labels. */
-function applyOverrides(plugin, overrides, metadata, source) {
-  const override = overrides?.[plugin.name]
-  if (override === undefined) return plugin
-  if (!isObject(override) || !isObject(override.metadata)) fail(`${source}: plugins[${plugin.name}] must be an object with a "metadata" object`)
-  const { category, labels } = override.metadata
+/** Apply a description file: file the plugin under its category and labels, override display text. */
+function applySpec(plugin, spec, config) {
+  const metadata = isObject(config.metadata) ? config.metadata : {}
   const declared = new Set(Object.keys(metadata.categories ?? {}))
   const declaredLabels = new Set(Object.keys(metadata.labels ?? {}))
-  if (category !== undefined && !declared.has(category)) fail(`${source}: plugins[${plugin.name}] uses undeclared category ${category}`)
-  if (labels !== undefined && (!Array.isArray(labels) || labels.some((label) => !declaredLabels.has(label)))) {
-    fail(`${source}: plugins[${plugin.name}] uses an undeclared label`)
+  if (spec.category !== undefined && !declared.has(spec.category)) {
+    fail(`${spec.file}: category ${spec.category} is not declared under metadata.categories`)
   }
-  const merged = {
+  if (spec.labels !== undefined && spec.labels.some((label) => !declaredLabels.has(label))) {
+    fail(`${spec.file}: every label must be declared under metadata.labels`)
+  }
+  const mergedMetadata = {
     ...plugin.metadata,
-    ...(category === undefined ? {} : { category }),
-    ...(labels === undefined ? {} : { labels }),
+    ...(spec.category === undefined ? {} : { category: spec.category }),
+    ...(spec.labels === undefined ? {} : { labels: spec.labels }),
   }
-  return { ...plugin, metadata: merged }
+  return {
+    ...plugin,
+    ...(spec.title === undefined ? {} : { title: spec.title }),
+    ...(spec.description === undefined ? {} : { description: spec.description }),
+    ...(Object.keys(mergedMetadata).length === 0 ? {} : { metadata: mergedMetadata }),
+  }
 }
 
 function selfCheck(index) {
@@ -656,18 +727,19 @@ function selfCheck(index) {
 
 async function main() {
   const options = parseArgs(process.argv.slice(2))
-  const inputPath = resolve(options.input)
+  const pluginsPath = resolve(options.plugins)
   const outputPath = resolve(options.output)
   const configPath = resolve(options.config)
   const config = await loadConfig(configPath)
-  const sources = await loadSources(inputPath)
+  const specs = await loadSpecs(pluginsPath)
+  const sources = specs.map((spec) => ({ owner: spec.owner, repo: spec.repo, web: spec.web }))
 
   const token = GitHub.token()
   if (token === undefined) {
     warn('no GITHUB_TOKEN or gh login; unauthenticated GitHub API requests are limited to 60 per hour and star counts are skipped')
   }
   const github = new GitHub(token, options)
-  console.log(`reading ${sources.length} source(s) from ${options.input}`)
+  console.log(`reading ${sources.length} plugin(s) from ${options.plugins}`)
 
   const results = await pool(sources, options.concurrency, async (source) => {
     try {
@@ -679,8 +751,7 @@ async function main() {
 
   const metadata = isObject(config.metadata) ? config.metadata : {}
   const plugins = []
-  const failed = results.filter((result) => result.error !== undefined)
-  for (const result of results) {
+  for (const [index, result] of results.entries()) {
     if (result.error !== undefined) {
       warn(`${result.source.web}: ${result.error.message}`)
       continue
@@ -690,7 +761,12 @@ async function main() {
       warn(`${result.source.web}: ${result.plugin.name} is already listed; duplicate skipped`)
       continue
     }
-    plugins.push(applyOverrides(result.plugin, config.plugins, metadata, options.config))
+    plugins.push(applySpec(result.plugin, specs[index], config))
+  }
+  const failed = results.filter((result) => result.error !== undefined)
+  if (failed.length > 0) {
+    console.error(`error: ${failed.length} repository(ies) could not be read: ${failed.map((result) => result.source.web).join(', ')}; ${options.output} left untouched`)
+    process.exit(1)
   }
   if (plugins.length === 0) fail('no plugin could be listed')
 
@@ -744,10 +820,6 @@ async function main() {
   for (const plugin of plugins) {
     const versions = plugin.versions.map((version) => version.version).join(', ')
     console.log(`  ${plugin.name}: ${versions}`)
-  }
-  if (failed.length > 0) {
-    console.error(`${failed.length} source(s) failed: ${failed.map((result) => result.source.web).join(', ')}`)
-    process.exit(1)
   }
 }
 

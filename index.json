@@ -55,6 +55,50 @@
   },
   "plugins": [
     {
+      "name": "dsh-china-model-providers",
+      "title": {
+        "en": "China model providers",
+        "zh": "中国模型提供商"
+      },
+      "description": {
+        "en": "A catalogue of Chinese model services (Alibaba Cloud Bailian, Volcengine Ark, Baidu Qianfan, Zhipu, Kimi, SiliconFlow and more) in Settings. Adding one writes a normal model provider, so it appears with an API-key card under Settings → Models.",
+        "zh": "在设置里提供中国主流大模型服务商的接入目录（阿里云百炼、火山方舟、百度千帆、智谱、Kimi、硅基流动等）。接入后即为普通模型提供商，在「设置 → 模型」里带 API 密钥卡片出现。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuS4reWbveaooeWei+aPkOS+m+WVhiI+CiAgPGcgZmlsbD0iI0MzNTQ0MCI+CiAgICA8cGF0aCBkPSJNMTggNCAyOS4yNSAxMC41IDI0IDEzLjU1IDE4IDEwLjEgMTIgMTMuNTUgNi43NSAxMC41WiIvPgogICAgPHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoMTIwIDE4IDE4KSIgZD0iTTE4IDQgMjkuMjUgMTAuNSAyNCAxMy41NSAxOCAxMC4xIDEyIDEzLjU1IDYuNzUgMTAuNVoiLz4KICAgIDxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDI0MCAxOCAxOCkiIGQ9Ik0xOCA0IDI5LjI1IDEwLjUgMjQgMTMuNTUgMTggMTAuMSAxMiAxMy41NSA2Ljc1IDEwLjVaIi8+CiAgPC9nPgo8L3N2Zz4K",
+      "repository": {
+        "url": "https://github.com/atorber/dsh-china-model-providers"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh",
+          "deepseek-harness",
+          "dsh-plugin",
+          "model-provider",
+          "china",
+          "maas"
+        ],
+        "github_stars": 0,
+        "category": "models",
+        "labels": [
+          "china-models"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1796531918,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-china-model-providers",
+            "commit": "09bf7aaa1f777cee7ad60c1728e73ead22df616a"
+          },
+          "engines": {
+            "dsh": "^0.2.3-alpha.3"
+          }
+        }
+      ]
+    },
+    {
       "name": "@atorber/hitrading",
       "title": {
         "en": "HiTrading A-share assistant",
@@ -184,50 +228,6 @@
           },
           "engines": {
             "dsh": "^0.2.2-rc.1"
-          }
-        }
-      ]
-    },
-    {
-      "name": "dsh-china-model-providers",
-      "title": {
-        "en": "China model providers",
-        "zh": "中国模型提供商"
-      },
-      "description": {
-        "en": "A catalogue of Chinese model services (Alibaba Cloud Bailian, Volcengine Ark, Baidu Qianfan, Zhipu, Kimi, SiliconFlow and more) in Settings. Adding one writes a normal model provider, so it appears with an API-key card under Settings → Models.",
-        "zh": "在设置里提供中国主流大模型服务商的接入目录（阿里云百炼、火山方舟、百度千帆、智谱、Kimi、硅基流动等）。接入后即为普通模型提供商，在「设置 → 模型」里带 API 密钥卡片出现。"
-      },
-      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuS4reWbveaooeWei+aPkOS+m+WVhiI+CiAgPGcgZmlsbD0iI0MzNTQ0MCI+CiAgICA8cGF0aCBkPSJNMTggNCAyOS4yNSAxMC41IDI0IDEzLjU1IDE4IDEwLjEgMTIgMTMuNTUgNi43NSAxMC41WiIvPgogICAgPHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoMTIwIDE4IDE4KSIgZD0iTTE4IDQgMjkuMjUgMTAuNSAyNCAxMy41NSAxOCAxMC4xIDEyIDEzLjU1IDYuNzUgMTAuNVoiLz4KICAgIDxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDI0MCAxOCAxOCkiIGQ9Ik0xOCA0IDI5LjI1IDEwLjUgMjQgMTMuNTUgMTggMTAuMSAxMiAxMy41NSA2Ljc1IDEwLjVaIi8+CiAgPC9nPgo8L3N2Zz4K",
-      "repository": {
-        "url": "https://github.com/atorber/dsh-china-model-providers"
-      },
-      "metadata": {
-        "keywords": [
-          "dsh",
-          "deepseek-harness",
-          "dsh-plugin",
-          "model-provider",
-          "china",
-          "maas"
-        ],
-        "github_stars": 0,
-        "category": "models",
-        "labels": [
-          "china-models"
-        ]
-      },
-      "versions": [
-        {
-          "version": "0.1.1",
-          "publishTimestamp": 1796531918,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/atorber/dsh-china-model-providers",
-            "commit": "09bf7aaa1f777cee7ad60c1728e73ead22df616a"
-          },
-          "engines": {
-            "dsh": "^0.2.3-alpha.3"
           }
         }
       ]
