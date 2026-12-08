@@ -1,5 +1,7 @@
 # x-dsh-plugin
 
+[English](README.en.md)
+
 [DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/)（DSH）社区插件索引，由 atorber 维护。初始收录：
 
 | 插件 | 说明 | 分类 |
@@ -45,17 +47,6 @@ node scripts/validate.mjs \
 
 仓库内的 GitHub Actions 工作流 [`update-index.yml`](.github/workflows/update-index.yml) 在 `plugins.txt`、配置或脚本变更时以及每周一自动重新生成、校验并提交索引，因此新打的插件标签会被自动收录。
 
-## English
-
-A community plugin index for DeepSeek Harness maintained by atorber. `index.json` follows the DSH plugin market index format 1 and is generated from the release tags of the repositories listed in `plugins.txt`; it is never edited by hand.
-
-Add one of these index sources on the DSH plugin market page:
-
-- `https://atorber.github.io/x-dsh-plugin/index.json` (GitHub Pages)
-- `git+https://github.com/atorber/x-dsh-plugin.git` (reads `index.json` on the default branch)
-
-Listed repositories must publish a bundle (`dsh.bundle` in the root `package.json`, not private) and tag releases as `vX.Y.Z`, `X.Y.Z` or `<name>@X.Y.Z`. Categories, labels and per-plugin metadata live in `market.config.json`. Regenerate locally with `node scripts/generate.mjs` (set `GITHUB_TOKEN` for higher API limits and star counts) and check the result with `node scripts/validate.mjs`, which runs the validator shipped with DSH. A GitHub Actions workflow regenerates, validates and commits the index on relevant changes and every Monday.
-
-## License
+## 许可证
 
 [MIT](LICENSE)
