@@ -195,7 +195,7 @@
           "openai",
           "pi-package"
         ],
-        "github_stars": 9380,
+        "github_stars": 9381,
         "category": "context"
       },
       "versions": [
@@ -2446,7 +2446,7 @@
           "agy",
           "gemini"
         ],
-        "github_stars": 334,
+        "github_stars": 335,
         "category": "models",
         "labels": [
           "model-connector"
@@ -4835,13 +4835,23 @@
           "model-provider",
           "credits"
         ],
-        "github_stars": 2566,
+        "github_stars": 2571,
         "category": "models",
         "labels": [
           "model-connector"
         ]
       },
       "versions": [
+        {
+          "version": "5.40.0",
+          "publishTimestamp": 1797264112,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.1.7-rc.1 <0.4.0-0"
+          }
+        },
         {
           "version": "5.39.1",
           "publishTimestamp": 1797187755,
@@ -6890,10 +6900,20 @@
           "token",
           "ui"
         ],
-        "github_stars": 5807,
+        "github_stars": 5808,
         "category": "context"
       },
       "versions": [
+        {
+          "version": "0.95.2",
+          "publishTimestamp": 1797263833,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.3.0-rc.2"
+          }
+        },
         {
           "version": "0.95.1",
           "publishTimestamp": 1797254810,
@@ -8648,10 +8668,20 @@
           "en",
           "language"
         ],
-        "github_stars": 833,
+        "github_stars": 834,
         "category": "usage"
       },
       "versions": [
+        {
+          "version": "1.9.116",
+          "publishTimestamp": 1797265296,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-rc.1 || >=0.3.0-0"
+          }
+        },
         {
           "version": "1.9.115",
           "publishTimestamp": 1797261426,
@@ -10943,7 +10973,7 @@
         "directory": "packages/connector/feishu"
       },
       "metadata": {
-        "github_stars": 294929,
+        "github_stars": 294958,
         "category": "im",
         "labels": [
           "official",
@@ -11081,7 +11111,7 @@
         "en": "Connect Telegram, WhatsApp, Slack, Discord, Matrix, WeChat, Feishu, WeCom, DingTalk, and QQ to DSH.",
         "zh": "把微信、飞书、企微、钉钉、QQ、Telegram、WhatsApp、Slack、Discord、Matrix接入DSH。"
       },
-      "icon": "https://raw.githubusercontent.com/xmanrui/dsh-im/88a27c0044cff545551cc980e8bb7b995a8aafe9/assets/logo-plugin-message-link-gradient.webp",
+      "icon": "https://raw.githubusercontent.com/xmanrui/dsh-im/d64bc849dca254e4d505abcaf158a682f843e2f1/assets/logo-plugin-message-link-gradient.webp",
       "author": "xmanrui",
       "homepage": "https://github.com/xmanrui/dsh-im#readme",
       "repository": {
@@ -11110,7 +11140,7 @@
           "matrix",
           "ai-office"
         ],
-        "github_stars": 4085,
+        "github_stars": 4087,
         "category": "im",
         "labels": [
           "wechat",
@@ -11118,6 +11148,13 @@
         ]
       },
       "versions": [
+        {
+          "version": "5.14.1",
+          "publishTimestamp": 1797266379,
+          "source": {
+            "type": "npm"
+          }
+        },
         {
           "version": "5.14.0",
           "publishTimestamp": 1797140757,
@@ -12104,7 +12141,7 @@
           "android",
           "ios"
         ],
-        "github_stars": 939,
+        "github_stars": 941,
         "category": "tools"
       },
       "versions": [
@@ -14433,7 +14470,7 @@
         "directory": "packages/connector/notion"
       },
       "metadata": {
-        "github_stars": 294929,
+        "github_stars": 294958,
         "category": "docs",
         "labels": [
           "official"
@@ -17036,7 +17073,7 @@
         "directory": "packages/connector/tencent-docs"
       },
       "metadata": {
-        "github_stars": 294929,
+        "github_stars": 294958,
         "category": "docs",
         "labels": [
           "official"
@@ -17370,7 +17407,7 @@
           "market",
           "plugin-manager"
         ],
-        "github_stars": 14720,
+        "github_stars": 14724,
         "category": "market"
       },
       "versions": [
@@ -20005,7 +20042,7 @@
           "cordis",
           "plugin"
         ],
-        "github_stars": 3051,
+        "github_stars": 3052,
         "category": "context"
       },
       "versions": [
