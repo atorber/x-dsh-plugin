@@ -84,6 +84,25 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - name: Wait for the Pages artifact
+        # The artifact API can lag behind a finished upload; deploy-pages then fails with
+        # "No artifacts named github-pages". Poll until the run's artifact is listed.
+        if: github.event_name != 'pull_request'
+        run: |
+          for attempt in $(seq 1 24); do
+            count=$(curl -fsSL \
+              -H "Authorization: Bearer ${{ github.token }}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+              | jq '[.artifacts[] | select(.name == "github-pages")] | length')
+            if [ "$count" -ge 1 ]; then
+              echo "artifact listed after $attempt check(s)"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "artifact github-pages is not listed after 2 minutes" >&2
+          exit 1
       - name: Deploy to GitHub Pages
         if: github.event_name != 'pull_request'
         id: deployment
