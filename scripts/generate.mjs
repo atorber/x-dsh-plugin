@@ -3,11 +3,15 @@
  * Generate a DSH plugin market index (format 1) from per-plugin description files.
  *
  * Every `plugins/*.yml` file describes one plugin: its `repository` (a GitHub URL), the market
- * `category` and `labels` to file it under, and optional `title` / `description` overrides. The
- * generator resolves each repository's release tags
- * (`vX.Y.Z`, `X.Y.Z`, `<name>@X.Y.Z`) and default branch through the GitHub REST API, and
- * writes `index.json` plus, for icons above the inline threshold, `icons/<package>.<ext>`
- * next to it.
+ * `category` and `labels` to file it under, optional `title` / `description` overrides, and where
+ * its versions come from. Without `npm`, the repository itself is the source: the generator
+ * resolves its release tags (`vX.Y.Z`, `X.Y.Z`, `<name>@X.Y.Z`) and default branch through the
+ * GitHub REST API, optionally under a `path` for a package inside a monorepo, and lists every
+ * tagged commit as a Git source. With `npm: <package>`, versions come from the npm registry and
+ * every listed version is an npm source; the repository then only supplies star counts, locale
+ * titles and the icon. Icons are inline `data:` URLs up to `--inline-icon-bytes`, otherwise
+ * absolute raw.githubusercontent.com URLs pinned to a commit, so the same `index.json` is valid
+ * both as an HTTPS index and as a Git index.
  *
  * Display fields come from the highest listed version's manifest and `locale/*.json`, mirroring
  * the reference generator in deepseek-harness (`apps/plugin-market-generator`), unless a
@@ -15,33 +19,39 @@
  * derived from the manifest's `@deepseek-ai/dsh*` peerDependencies ranges, which is what DSH
  * checks at install time.
  *
- * Only GitHub repositories whose root package.json declares `dsh.bundle` are listed. Requires
- * Node.js 18+ and the `yaml` package (`npm install`). Set GITHUB_TOKEN (or run `gh auth login`) to raise the API rate
- * limit and to collect GitHub star counts. The token is sent only as an Authorization header
- * and is never written to the output.
+ * Only GitHub repositories whose package.json (the root, or the one under `path`) declares
+ * `dsh.bundle` are listed, and only npm versions that are published, not deprecated and declare
+ * `dsh.bundle`. Requires Node.js 18+ and the `yaml` package (`npm install`). Set GITHUB_TOKEN (or
+ * run `gh auth login`) to raise the API rate limit and to collect GitHub star counts. The token is
+ * sent only as an Authorization header and is never written to the output. The npm registry is
+ * `--registry`, defaulting to https://registry.npmjs.org so that local and CI builds agree.
  *
- * Exit status: 0 when every repository was read and the index was written; 1 when some
- * repository could not be read (nothing is written, so a transient network failure never
+ * Exit status: 0 when every plugin was read and the index was written; 1 when some plugin could
+ * not be read (nothing is written, so a transient network failure never
  * produces a partial index); 2 for invalid arguments, files or configuration.
  */
 import { execFileSync } from 'node:child_process'
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
-import { dirname, extname, join, resolve } from 'node:path'
+import { readFile, readdir, writeFile } from 'node:fs/promises'
+import { extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse as parseYaml } from 'yaml'
+
+/** Decoded payload limit of an inline `data:` icon in index format 1. */
+const MAX_INLINE_ICON_BYTES = 32 * 1024
 
 const DEFAULTS = {
   plugins: 'plugins',
   output: 'index.json',
   config: 'market.config.yml',
-  inlineIconBytes: 16 * 1024,
+  /** Icons up to this many bytes are embedded; the format allows at most MAX_INLINE_ICON_BYTES. */
+  inlineIconBytes: MAX_INLINE_ICON_BYTES,
   concurrency: 3,
   timeoutMs: 30_000,
   retries: 3,
+  /** npm registry for `npm` plugins. */
+  registry: 'https://registry.npmjs.org',
 }
 
-/** Decoded payload limit of an inline `data:` icon in index format 1. */
-const MAX_INLINE_ICON_BYTES = 32 * 1024
 const MAX_ICON_BYTES = 256 * 1024
 const MAX_TEXT_FILE_BYTES = 1024 * 1024
 const ICON_TYPES = new Map([
@@ -57,10 +67,12 @@ const TAG_VERSION = /^(?:v|(.*@))?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)((?:-[
 const COMMIT_SHA = /^[0-9a-f]{40}$/
 const WORKSPACE_RANGES = new Set(['workspace:^', 'workspace:~', 'workspace:*'])
 const DSH_PEER = /^@deepseek-ai\/dsh(?:-.+)?$/
+/** npm package name: unscoped, or `@scope/name`; never a path or a spec with a version. */
+const NPM_NAME = /^(?:@[^/\s]+\/)?[^/\s@]+$/
 /** Fields allowed in a plugin description file. */
-const SPEC_FIELDS = new Set(['repository', 'category', 'labels', 'title', 'description'])
+const SPEC_FIELDS = new Set(['repository', 'npm', 'path', 'maxVersions', 'category', 'labels', 'title', 'description'])
 /** Fields allowed in the index configuration file. */
-const CONFIG_FIELDS = new Set(['title', 'description', 'metadata'])
+const CONFIG_FIELDS = new Set(['title', 'description', 'maxVersions', 'metadata'])
 
 // ---------------------------------------------------------------------------
 // Small helpers
@@ -72,6 +84,34 @@ const fail = (message) => {
   process.exit(2)
 }
 const sleep = (ms) => new Promise((resolve_) => setTimeout(resolve_, ms))
+
+/**
+ * JSON body of a GET request, retried with exponential backoff on network errors, 429 and 5xx.
+ * Other statuses fail with the status, URL and the start of the body.
+ */
+async function fetchJson(url, { headers, timeoutMs, retries }) {
+  let lastError
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    if (attempt > 0) await sleep(1000 * 2 ** (attempt - 1))
+    try {
+      const response = await fetch(url, { headers, signal: AbortSignal.timeout(timeoutMs) })
+      if (response.status === 429 || response.status >= 500) {
+        lastError = new Error(`${response.status} for ${url}`)
+        continue
+      }
+      if (!response.ok) {
+        const body = (await response.text()).slice(0, 200)
+        throw new Error(`${response.status} for ${url}: ${body}`)
+      }
+      return await response.json()
+    } catch (error) {
+      const retryable = error instanceof TypeError || error.name === 'AbortError'
+      if (!retryable) throw error
+      lastError = error
+    }
+  }
+  throw lastError
+}
 
 function parseArgs(argv) {
   const options = { ...DEFAULTS }
@@ -118,6 +158,18 @@ function parseArgs(argv) {
         options.retries = value
         break
       }
+      case '--registry': {
+        const value = readValue(arg)
+        let parsed
+        try {
+          parsed = new URL(value)
+        } catch {
+          fail(`--registry must be an http(s) URL: ${value}`)
+        }
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') fail(`--registry must be an http(s) URL: ${value}`)
+        options.registry = parsed.href.replace(/\/$/, '')
+        break
+      }
       case '-h':
       case '--help': {
         console.log(
@@ -132,6 +184,7 @@ function parseArgs(argv) {
             `  --concurrency <n>          Repositories read in parallel (default: ${DEFAULTS.concurrency})`,
             `  --timeout-ms <n>           Request timeout (default: ${DEFAULTS.timeoutMs})`,
             `  --retries <n>              Retries per request on network errors, 429 and 5xx (default: ${DEFAULTS.retries})`,
+            `  --registry <url>           npm registry for plugins declared with "npm" (default: ${DEFAULTS.registry()})`,
           ].join('\n'),
         )
         process.exit(0)
@@ -227,30 +280,7 @@ class GitHub {
   }
 
   async get(path) {
-    let lastError
-    for (let attempt = 0; attempt <= this.retries; attempt += 1) {
-      if (attempt > 0) await sleep(1000 * 2 ** (attempt - 1))
-      try {
-        const response = await fetch(this.base + path, {
-          headers: this.headers,
-          signal: AbortSignal.timeout(this.timeoutMs),
-        })
-        if (response.status === 429 || response.status >= 500) {
-          lastError = new Error(`GitHub API ${response.status} for ${path}`)
-          continue
-        }
-        if (!response.ok) {
-          const body = (await response.text()).slice(0, 200)
-          throw new Error(`GitHub API ${response.status} for ${path}: ${body}`)
-        }
-        return await response.json()
-      } catch (error) {
-        const retryable = error instanceof TypeError || error.name === 'AbortError'
-        if (!retryable) throw error
-        lastError = error
-      }
-    }
-    throw lastError
+    return fetchJson(`${this.base}${path}`, { headers: this.headers, timeoutMs: this.timeoutMs, retries: this.retries })
   }
 
   async repo({ owner, repo }) {
@@ -316,6 +346,12 @@ function localizedOverride(value, label) {
   fail(`${label} must be a non-empty string or an object of non-empty strings with an "en" entry`)
 }
 
+/** Whether `value` names a directory inside a repository, such as `packages/bar`: relative, POSIX, no `.` or `..` segment. */
+function isPackagePath(value) {
+  const segments = value.split('/')
+  return segments.every((segment) => segment !== '' && segment !== '.' && segment !== '..')
+}
+
 /** One parsed plugin description file. */
 function parseSpec(path, document) {
   if (!isObject(document)) fail(`${path} must be a YAML mapping`)
@@ -323,6 +359,19 @@ function parseSpec(path, document) {
   if (unknown.length > 0) fail(`${path}: unknown field(s) ${unknown.map((key) => JSON.stringify(key)).join(', ')}`)
   if (typeof document.repository !== 'string' || document.repository.trim() === '') {
     fail(`${path}: "repository" must be the plugin's https://github.com/<owner>/<repo> URL`)
+  }
+  const npm = document.npm
+  if (npm !== undefined && (typeof npm !== 'string' || !NPM_NAME.test(npm.trim()))) {
+    fail(`${path}: "npm" must be the npm package name, such as dshmarket or @scope/name`)
+  }
+  const packagePath = document.path
+  if (packagePath !== undefined && (typeof packagePath !== 'string' || !isPackagePath(packagePath.trim()))) {
+    fail(`${path}: "path" must be the package directory inside the repository, such as packages/bar`)
+  }
+  if (npm !== undefined && packagePath !== undefined) fail(`${path}: "npm" and "path" exclude each other`)
+  const maxVersions = document.maxVersions
+  if (maxVersions !== undefined && (!Number.isInteger(maxVersions) || maxVersions < 1)) {
+    fail(`${path}: "maxVersions" must be a positive integer`)
   }
   const category = document.category
   if (category !== undefined && (typeof category !== 'string' || category.trim() === '')) {
@@ -335,11 +384,25 @@ function parseSpec(path, document) {
   return {
     file: path,
     ...parseSource(document.repository.trim()),
+    npm: npm === undefined ? undefined : npm.trim(),
+    packagePath: packagePath === undefined ? undefined : packagePath.trim(),
+    maxVersions,
     category,
     labels: labels === undefined ? undefined : [...new Set(labels)],
     title: document.title === undefined ? undefined : localizedOverride(document.title, `${path}: "title"`),
     description: document.description === undefined ? undefined : localizedOverride(document.description, `${path}: "description"`),
   }
+}
+
+/** What makes two description files describe the same plugin: the npm package, or the repository directory read as Git sources. */
+function specKey(spec) {
+  return spec.npm === undefined ? `${spec.web}#${spec.packagePath ?? ''}` : `npm:${spec.npm}`
+}
+
+/** How a description file is named in messages: the npm package at its repository, or the repository (directory). */
+function specLabel(spec) {
+  if (spec.npm !== undefined) return `${spec.npm} at ${spec.web}`
+  return spec.packagePath === undefined ? spec.web : `${spec.web} (${spec.packagePath})`
 }
 
 /** Every plugin description file in `dir`, in file-name order. */
@@ -364,9 +427,10 @@ async function loadSpecs(dir) {
       fail(`${path}: ${error.message}`)
     }
     const spec = parseSpec(path, document)
-    const other = seen.get(spec.web)
-    if (other !== undefined) fail(`${path} and ${other} describe the same repository ${spec.web}`)
-    seen.set(spec.web, path)
+    const key = specKey(spec)
+    const other = seen.get(key)
+    if (other !== undefined) fail(`${path} and ${other} describe the same plugin: ${specLabel(spec)}`)
+    seen.set(key, path)
     specs.push(spec)
   }
   return specs
@@ -389,6 +453,9 @@ async function loadConfig(path) {
   if (!isObject(config)) fail(`${path} must be a YAML mapping`)
   const unknown = Object.keys(config).filter((key) => !CONFIG_FIELDS.has(key))
   if (unknown.length > 0) fail(`${path}: unknown field(s) ${unknown.map((key) => JSON.stringify(key)).join(', ')}`)
+  if (config.maxVersions !== undefined && (!Number.isInteger(config.maxVersions) || config.maxVersions < 1)) {
+    fail(`${path}: "maxVersions" must be a positive integer`)
+  }
   return config
 }
 
@@ -434,36 +501,11 @@ function enginesOf(manifest, label) {
   return ranges.length === 0 ? undefined : ranges.join(' ')
 }
 
-/** Web page of the manifest `repository` field, or undefined when it names no https/http page. */
-function repositoryOf(manifest, fallbackWeb) {
+/** Package directory the manifest's `repository` field declares inside its repository, if any. */
+function repositoryDirectory(manifest) {
   const repository = manifest.repository
-  let url
-  let directory
-  if (typeof repository === 'string') url = repository
-  else if (isObject(repository)) {
-    url = repository.url
-    if (typeof repository.directory === 'string' && repository.directory.trim() !== '') directory = repository.directory.trim()
-  }
-  if (url === undefined) return { url: fallbackWeb }
-  if (typeof url !== 'string') {
-    warn(`repository.url must be a string; using ${fallbackWeb}`)
-    return { url: fallbackWeb }
-  }
-  const shorthand = /^github:([^/]+)\/([^/]+)$/.exec(url)
-  if (shorthand !== null) url = `https://github.com/${shorthand[1]}/${shorthand[2]}`
-  else url = url.replace(/^git\+/, '').replace(/^ssh:\/\/git@/, 'https://').replace(/\.git\/?$/, '')
-  try {
-    const parsed = new URL(url)
-    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') throw new Error('not http(s)')
-    parsed.username = ''
-    parsed.password = ''
-    parsed.search = ''
-    parsed.hash = ''
-    return { url: parsed.href.replace(/\/$/, ''), ...(directory === undefined ? {} : { directory }) }
-  } catch {
-    warn(`repository ${JSON.stringify(manifest.repository)} names no web page; using ${fallbackWeb}`)
-    return { url: fallbackWeb }
-  }
+  if (!isObject(repository) || typeof repository.directory !== 'string' || repository.directory.trim() === '') return undefined
+  return repository.directory.trim()
 }
 
 function authorOf(manifest) {
@@ -494,15 +536,15 @@ async function jsonAt(github, source, ref, path) {
     const { bytes } = await github.file(source, ref, path)
     return JSON.parse(bytes.toString('utf8'))
   } catch (error) {
-    if (/GitHub API 404/.test(error.message)) return undefined
+    if (/\b404 for /.test(error.message)) return undefined
     throw error
   }
 }
 
 /** `meta.title` / `meta.description` of one locale file; malformed files are reported and ignored. */
-async function localeMeta(github, source, ref, manifest, language) {
+async function localeMeta(github, source, ref, manifest, language, base = '') {
   const template = exportedPath(manifest, './locale/*.json', language)
-  const path = template === undefined ? `./locale/${language}.json` : template
+  const path = `${base}${(template === undefined ? `./locale/${language}.json` : template).replace(/^\.\//, '')}`
   try {
     const locale = await jsonAt(github, source, ref, path)
     if (locale === undefined) return undefined
@@ -525,13 +567,13 @@ function localized(english, chinese) {
 }
 
 /**
- * Inline `data:` URL for the package icon when it fits, otherwise a file written beside the
- * index and referenced relatively. Returns undefined when the package has no usable icon.
+ * Inline `data:` URL for the package icon when it fits, otherwise its raw GitHub URL at `ref`.
+ * Returns undefined when the package has no usable icon.
  */
-async function iconOf(github, source, ref, manifest, { inlineIconBytes, iconsDir, name }) {
+async function iconOf(github, source, ref, manifest, { inlineIconBytes, name, base = '' }) {
   const declared = typeof manifest.icon === 'string' ? manifest.icon : exportedPath(manifest, './icon', '')
   if (typeof declared !== 'string') return undefined
-  const path = declared.replace(/^\.\//, '')
+  const path = `${base}${declared.replace(/^\.\//, '')}`
   const type = ICON_TYPES.get(extname(path).toLowerCase())
   if (type === undefined) {
     warn(`${name}: icon ${path} is not SVG, PNG, JPEG or WebP; omitted`)
@@ -549,11 +591,8 @@ async function iconOf(github, source, ref, manifest, { inlineIconBytes, iconsDir
     return undefined
   }
   if (file.size <= inlineIconBytes) return `data:${type};base64,${file.bytes.toString('base64')}`
-  const safe = name.replace(/^@/, '').replace(/[\/\s]/g, '-')
-  const fileName = `${safe}${extname(path).toLowerCase()}`
-  await mkdir(iconsDir, { recursive: true })
-  await writeFile(join(iconsDir, fileName), file.bytes)
-  return `icons/${fileName}`
+  const encoded = path.split('/').map(encodeURIComponent).join('/')
+  return `https://raw.githubusercontent.com/${source.owner}/${source.repo}/${ref}/${encoded}`
 }
 
 // ---------------------------------------------------------------------------
@@ -561,7 +600,7 @@ async function iconOf(github, source, ref, manifest, { inlineIconBytes, iconsDir
 // ---------------------------------------------------------------------------
 
 /**
- * Every listable version of the root bundle in one repository.
+ * Every listable version of the bundle in one repository (its root, or the directory `path`).
  * A release tag lists a version when the tagged commit's manifest has the tag's version; the
  * default branch lists its current version unless a tag already lists it.
  */
@@ -569,13 +608,15 @@ async function collectRepository(github, source, options) {
   const repository = await github.repo(source)
   const target = { owner: source.owner, repo: source.repo }
   const head = await github.commit(target, repository.default_branch)
-  const headManifest = await jsonAt(github, target, head.sha, 'package.json')
-  if (headManifest === undefined) throw new Error(`${source.web} has no package.json on ${repository.default_branch}`)
+  const base = source.packagePath === undefined ? '' : `${source.packagePath}/`
+  const label = specLabel(source)
+  const headManifest = await jsonAt(github, target, head.sha, `${base}package.json`)
+  if (headManifest === undefined) throw new Error(`${label} has no ${base}package.json on ${repository.default_branch}`)
   if (!isBundle(headManifest)) {
-    throw new Error(`${source.web}: root package.json on ${repository.default_branch} is not a published bundle (needs dsh.bundle and no "private": true)`)
+    throw new Error(`${label}: ${base}package.json on ${repository.default_branch} is not a published bundle (needs dsh.bundle and no "private": true)`)
   }
   const name = headManifest.name
-  if (typeof name !== 'string' || name === '') throw new Error(`${source.web}: package.json has no name`)
+  if (typeof name !== 'string' || name === '') throw new Error(`${label}: package.json has no name`)
 
   // Tag name -> candidate version, filtered by the tag rules that apply to this package.
   const tagVersions = new Map()
@@ -595,7 +636,7 @@ async function collectRepository(github, source, options) {
 
   const manifests = new Map()
   const manifestAt = async (sha) => {
-    if (!manifests.has(sha)) manifests.set(sha, await jsonAt(github, target, sha, 'package.json'))
+    if (!manifests.has(sha)) manifests.set(sha, await jsonAt(github, target, sha, `${base}package.json`))
     return manifests.get(sha)
   }
 
@@ -626,35 +667,155 @@ async function collectRepository(github, source, options) {
     const entry = {
       version: candidate.version,
       publishTimestamp: Math.floor(candidate.timestamp),
-      source: { type: 'git', url: source.web, commit: candidate.sha },
+      source: { type: 'git', url: source.web, commit: candidate.sha, ...(source.packagePath === undefined ? {} : { path: source.packagePath }) },
       ...(engines === undefined ? {} : { engines: { dsh: engines } }),
     }
     listed.set(candidate.version, entry)
     versions.push(entry)
   }
 
-  if (versions.length === 0) throw new Error(`${source.web}: no listable version of ${name}`)
+  if (versions.length === 0) throw new Error(`${label}: no listable version of ${name}`)
   versions.sort((a, b) => compareVersions(parseVersion(b.version), parseVersion(a.version)))
 
   const highest = versions[0]
   const manifest = await manifestAt(highest.source.commit)
-  const english = await localeMeta(github, target, highest.source.commit, manifest, 'en')
-  const chinese = await localeMeta(github, target, highest.source.commit, manifest, 'zh')
+  const english = await localeMeta(github, target, highest.source.commit, manifest, 'en', base)
+  const chinese = await localeMeta(github, target, highest.source.commit, manifest, 'zh', base)
   const icon = await iconOf(github, target, highest.source.commit, manifest, {
     ...options,
     name,
+    base,
   })
+  const sortKeys = typeof repository.stargazers_count === 'number' ? { github_stars: repository.stargazers_count } : undefined
+  const plugin = pluginRecord({
+    name,
+    versions,
+    manifest,
+    web: source.web,
+    directory: repositoryDirectory(manifest) ?? source.packagePath,
+    english,
+    chinese,
+    icon,
+    sortKeys,
+  })
+  return { plugin, warnings }
+}
+
+/**
+ * Every listable version of one npm package: published, not deprecated and a bundle. Display
+ * fields come from the highest version's registry manifest; locale titles and the icon are read
+ * from the GitHub repository at the commit the package was published from (`gitHead`), or else at
+ * that version's release tag. GitHub is optional here: when it cannot be read, the star count,
+ * locale titles and the icon are omitted with a warning instead of failing the index.
+ */
+async function collectNpm(github, spec, options) {
+  const name = spec.npm
+  const source = { owner: spec.owner, repo: spec.repo }
+  const packument = await fetchJson(`${options.registry}/${name.replace('/', '%2F')}`, {
+    headers: { Accept: 'application/json' },
+    timeoutMs: options.timeoutMs,
+    retries: options.retries,
+  })
+  if (!isObject(packument) || !isObject(packument.versions)) {
+    throw new Error(`${name}: ${options.registry} returned no version list`)
+  }
+
+  const skipped = { 'without dsh.bundle': 0, deprecated: 0, 'with an inexact version': 0, 'without a publish time': 0, 'with unusable engines': 0 }
+  const versions = []
+  for (const [key, manifest] of Object.entries(packument.versions)) {
+    if (!isBundle(manifest)) {
+      skipped['without dsh.bundle'] += 1
+      continue
+    }
+    if (manifest.deprecated !== undefined) {
+      skipped.deprecated += 1
+      continue
+    }
+    if (parseVersion(key) === null || manifest.version !== key) {
+      skipped['with an inexact version'] += 1
+      continue
+    }
+    const published = Date.parse(isObject(packument.time) ? (packument.time[key] ?? '') : '')
+    if (Number.isNaN(published)) {
+      skipped['without a publish time'] += 1
+      continue
+    }
+    const engines = enginesOf(manifest, `${name}@${key}`)
+    if (engines === null) {
+      skipped['with unusable engines'] += 1
+      continue
+    }
+    versions.push({
+      version: key,
+      publishTimestamp: Math.floor(published / 1000),
+      source: { type: 'npm' },
+      ...(engines === undefined ? {} : { engines: { dsh: engines } }),
+    })
+  }
+  if (versions.length === 0) throw new Error(`${name}: no published version is a bundle`)
+  versions.sort((a, b) => compareVersions(parseVersion(b.version), parseVersion(a.version)))
+
+  const warnings = []
+  for (const [reason, count] of Object.entries(skipped)) {
+    if (count > 0) warnings.push(`${count} version(s) skipped: ${reason}`)
+  }
+
+  const highest = versions[0]
+  const manifest = packument.versions[highest.version]
+  let english
+  let chinese
+  let icon
+  let sortKeys
+  try {
+    const repository = await github.repo(source)
+    if (typeof repository.stargazers_count === 'number') sortKeys = { github_stars: repository.stargazers_count }
+    const directory = repositoryDirectory(manifest)
+    const base = directory === undefined ? '' : `${directory}/`
+    const ref = await publishedCommit(github, source, name, highest.version, manifest)
+    if (ref === undefined) {
+      warnings.push(`${name}@${highest.version}: neither a publish commit nor a release tag found on ${spec.web}; locale titles and icon omitted`)
+    } else {
+      english = await localeMeta(github, source, ref, manifest, 'en', base)
+      chinese = await localeMeta(github, source, ref, manifest, 'zh', base)
+      icon = await iconOf(github, source, ref, manifest, { ...options, name, base })
+    }
+  } catch (error) {
+    warnings.push(`${spec.web} unreadable (${error.message}); star count, locale titles and icon omitted`)
+  }
+  const plugin = pluginRecord({
+    name,
+    versions,
+    manifest,
+    web: spec.web,
+    directory: repositoryDirectory(manifest),
+    english,
+    chinese,
+    icon,
+    sortKeys,
+  })
+  return { plugin, warnings }
+}
+
+/** Commit an npm version was published from: the manifest's `gitHead`, else the commit of the version's release tag. */
+async function publishedCommit(github, source, name, version, manifest) {
+  if (typeof manifest.gitHead === 'string' && COMMIT_SHA.test(manifest.gitHead)) return manifest.gitHead
+  for (const tag of await github.tags(source)) {
+    const match = TAG_VERSION.exec(tag.name)
+    if (match === null || (match[1] !== undefined && match[1] !== `${name}@`)) continue
+    if (`${match[2]}.${match[3]}.${match[4]}${match[5]}` === version) return (await github.commit(source, tag.name)).sha
+  }
+  return undefined
+}
+
+/** One index plugin record: display fields from the highest version's manifest and locale files. */
+function pluginRecord({ name, versions, manifest, web, directory, english, chinese, icon, sortKeys }) {
   const keywords = Array.isArray(manifest.keywords) && manifest.keywords.every((item) => typeof item === 'string') ? manifest.keywords : undefined
   if (manifest.keywords !== undefined && keywords === undefined) warn(`${name}: keywords is not an array of strings; omitted`)
-
   const homepage =
     typeof manifest.homepage === 'string' && /^https?:\/\/\S+$/.test(manifest.homepage) ? manifest.homepage : undefined
   const author = authorOf(manifest)
-  const repositoryInfo = repositoryOf(manifest, source.web)
-  const sortKeys = typeof repository.stargazers_count === 'number' ? { github_stars: repository.stargazers_count } : {}
   const title = localized(english?.title ?? name, chinese?.title)
   const description = localized(english?.description ?? manifest.description, chinese?.description)
-
   const plugin = {
     name,
     ...(title === undefined ? {} : { title }),
@@ -662,20 +823,23 @@ async function collectRepository(github, source, options) {
     ...(icon === undefined ? {} : { icon }),
     ...(author === undefined ? {} : { author }),
     ...(homepage === undefined ? {} : { homepage }),
-    repository: repositoryInfo,
-    ...(keywords === undefined && Object.keys(sortKeys).length === 0
+    repository: { url: web, ...(directory === undefined ? {} : { directory }) },
+    ...(keywords === undefined && sortKeys === undefined
       ? {}
       : { metadata: { ...(keywords === undefined ? {} : { keywords }), ...sortKeys } }),
     versions,
   }
-  return { plugin, warnings }
+  return plugin
 }
 
 // ---------------------------------------------------------------------------
 // Index assembly
 // ---------------------------------------------------------------------------
 
-/** Apply a description file: file the plugin under its category and labels, override display text. */
+/**
+ * Apply a description file: file the plugin under its category and labels, override display text,
+ * and keep only the `maxVersions` highest versions (the plugin's, else the index configuration's).
+ */
 function applySpec(plugin, spec, config) {
   const metadata = isObject(config.metadata) ? config.metadata : {}
   const declared = new Set(Object.keys(metadata.categories ?? {}))
@@ -685,6 +849,11 @@ function applySpec(plugin, spec, config) {
   }
   if (spec.labels !== undefined && spec.labels.some((label) => !declaredLabels.has(label))) {
     fail(`${spec.file}: every label must be declared under metadata.labels`)
+  }
+  const limit = spec.maxVersions ?? config.maxVersions
+  const listed = limit !== undefined && plugin.versions.length > limit ? plugin.versions.slice(0, limit) : plugin.versions
+  if (listed.length !== plugin.versions.length) {
+    warn(`${specLabel(spec)}: ${plugin.versions.length} versions found; keeping the ${limit} highest (maxVersions)`)
   }
   const mergedMetadata = {
     ...plugin.metadata,
@@ -696,6 +865,7 @@ function applySpec(plugin, spec, config) {
     ...(spec.title === undefined ? {} : { title: spec.title }),
     ...(spec.description === undefined ? {} : { description: spec.description }),
     ...(Object.keys(mergedMetadata).length === 0 ? {} : { metadata: mergedMetadata }),
+    versions: listed,
   }
 }
 
@@ -706,7 +876,9 @@ function selfCheck(index) {
   for (const plugin of index.plugins) {
     for (const version of plugin.versions) {
       if (parseVersion(version.version) === null) fail(`internal error: ${plugin.name} version ${version.version} is not exact SemVer`)
-      if (!COMMIT_SHA.test(version.source.commit)) fail(`internal error: ${plugin.name}@${version.version} commit is not a 40-hex SHA`)
+      if (version.source.type === 'git' && !COMMIT_SHA.test(version.source.commit)) {
+        fail(`internal error: ${plugin.name}@${version.version} commit is not a 40-hex SHA`)
+      }
       if (!Number.isInteger(version.publishTimestamp) || version.publishTimestamp < 0) fail(`internal error: ${plugin.name}@${version.version} has no publishTimestamp`)
     }
     if (typeof plugin.icon === 'string' && plugin.icon.startsWith('data:')) {
@@ -732,20 +904,19 @@ async function main() {
   const configPath = resolve(options.config)
   const config = await loadConfig(configPath)
   const specs = await loadSpecs(pluginsPath)
-  const sources = specs.map((spec) => ({ owner: spec.owner, repo: spec.repo, web: spec.web }))
 
   const token = GitHub.token()
   if (token === undefined) {
     warn('no GITHUB_TOKEN or gh login; unauthenticated GitHub API requests are limited to 60 per hour and star counts are skipped')
   }
   const github = new GitHub(token, options)
-  console.log(`reading ${sources.length} plugin(s) from ${options.plugins}`)
+  console.log(`reading ${specs.length} plugin(s) from ${options.plugins}`)
 
-  const results = await pool(sources, options.concurrency, async (source) => {
+  const results = await pool(specs, options.concurrency, async (spec) => {
     try {
-      return { source, ...(await collectRepository(github, source, { ...options, iconsDir: join(dirname(outputPath), 'icons') })) }
+      return { spec, ...(await (spec.npm === undefined ? collectRepository(github, spec, options) : collectNpm(github, spec, options))) }
     } catch (error) {
-      return { source, error }
+      return { spec, error }
     }
   })
 
@@ -753,19 +924,19 @@ async function main() {
   const plugins = []
   for (const [index, result] of results.entries()) {
     if (result.error !== undefined) {
-      warn(`${result.source.web}: ${result.error.message}`)
+      warn(`${specLabel(result.spec)}: ${result.error.message}`)
       continue
     }
-    for (const warning of result.warnings) warn(`${result.source.web}: ${warning}`)
+    for (const warning of result.warnings) warn(`${specLabel(result.spec)}: ${warning}`)
     if (plugins.some((plugin) => plugin.name === result.plugin.name)) {
-      warn(`${result.source.web}: ${result.plugin.name} is already listed; duplicate skipped`)
+      warn(`${specLabel(result.spec)}: ${result.plugin.name} is already listed; duplicate skipped`)
       continue
     }
     plugins.push(applySpec(result.plugin, specs[index], config))
   }
   const failed = results.filter((result) => result.error !== undefined)
   if (failed.length > 0) {
-    console.error(`error: ${failed.length} repository(ies) could not be read: ${failed.map((result) => result.source.web).join(', ')}; ${options.output} left untouched`)
+    console.error(`error: ${failed.length} plugin(s) could not be read: ${failed.map((result) => specLabel(result.spec)).join(', ')}; ${options.output} left untouched`)
     process.exit(1)
   }
   if (plugins.length === 0) fail('no plugin could be listed')
@@ -792,17 +963,6 @@ async function main() {
     plugins,
   }
   selfCheck(index)
-
-  // Drop icon files the new index no longer references.
-  const iconsDir = join(dirname(outputPath), 'icons')
-  const referenced = new Set(plugins.map((plugin) => plugin.icon).filter((icon) => typeof icon === 'string' && icon.startsWith('icons/')))
-  try {
-    for (const entry of await readdir(iconsDir)) {
-      if (!referenced.has(`icons/${entry}`)) await rm(join(iconsDir, entry), { force: true })
-    }
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error
-  }
 
   const text = `${JSON.stringify(index, null, 2)}\n`
   let previous

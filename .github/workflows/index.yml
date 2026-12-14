@@ -61,7 +61,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.json
-          if [ -d icons ]; then git add icons; fi
           if git diff --cached --quiet; then
             echo "index unchanged"
           else
@@ -73,7 +72,6 @@ jobs:
         run: |
           mkdir -p site
           cp index.json site/
-          if [ -d icons ]; then cp -r icons site/; fi
           touch site/.nojekyll
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'

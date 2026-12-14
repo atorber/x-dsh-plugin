@@ -1,10 +1,13 @@
-# 索引级配置：标题、简介、分类与标签。每个插件的归类写在其 plugins/*.yml 描述文件里。
+# 索引级配置：标题、简介、分类、标签与版本数上限。每个插件的归类写在其 plugins/*.yml 描述文件里。
 title:
   en: x-dsh-plugin
   zh: x-dsh-plugin 插件索引
 description:
-  en: "A community plugin index for DeepSeek Harness maintained by atorber: A-share trading, China model providers and model failover."
-  zh: "atorber 维护的 DeepSeek Harness 社区插件索引：A股行情交易、国内大模型接入、模型故障切换。"
+  en: "A community plugin index for DeepSeek Harness maintained by atorber: A-share trading, China model providers, model failover, context management, messaging and documentation connectors, usage statistics and interface plugins."
+  zh: "atorber 维护的 DeepSeek Harness 社区插件索引：A股行情交易、国内大模型接入、模型故障切换、上下文管理、即时通讯与文档连接、用量统计与界面增强。"
+
+# 每个插件最多保留的版本数（按版本号从高到低）；插件描述文件里的 maxVersions 可单独覆盖。
+maxVersions: 300
 
 metadata:
   # 分类与标签：id → 显示名。插件的 category / labels 必须在这里声明后才能使用。
@@ -17,6 +20,38 @@ metadata:
       title:
         en: Models & providers
         zh: 模型接入
+    context:
+      title:
+        en: Context & memory
+        zh: 上下文与记忆
+    skills:
+      title:
+        en: Skills
+        zh: 技能管理
+    im:
+      title:
+        en: Instant messaging
+        zh: 即时通讯
+    docs:
+      title:
+        en: Documents & notes
+        zh: 文档与知识库
+    usage:
+      title:
+        en: Usage & cost
+        zh: 用量统计
+    ui:
+      title:
+        en: Interface
+        zh: 界面增强
+    tools:
+      title:
+        en: Tools & operations
+        zh: 工具与运维
+    market:
+      title:
+        en: Plugin market
+        zh: 插件市场
   labels:
     a-share:
       title:
@@ -30,3 +65,19 @@ metadata:
       title:
         en: Model failover
         zh: 模型故障切换
+    model-connector:
+      title:
+        en: Subscription model connectors
+        zh: 订阅模型接入
+    official:
+      title:
+        en: Official DeepSeek Harness
+        zh: DSH 官方
+    wechat:
+      title:
+        en: WeChat
+        zh: 微信
+    feishu:
+      title:
+        en: Feishu / Lark
+        zh: 飞书
