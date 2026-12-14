@@ -81,3 +81,7 @@ metadata:
       title:
         en: Feishu / Lark
         zh: 飞书
+    mcp:
+      title:
+        en: MCP servers
+        zh: MCP 服务

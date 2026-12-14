@@ -113,6 +113,12 @@
           "en": "Feishu / Lark",
           "zh": "飞书"
         }
+      },
+      "mcp": {
+        "title": {
+          "en": "MCP servers",
+          "zh": "MCP 服务"
+        }
       }
     },
     "sortKeys": {
@@ -189,7 +195,7 @@
           "openai",
           "pi-package"
         ],
-        "github_stars": 9378,
+        "github_stars": 9379,
         "category": "context"
       },
       "versions": [
@@ -4829,7 +4835,7 @@
           "model-provider",
           "credits"
         ],
-        "github_stars": 2564,
+        "github_stars": 2566,
         "category": "models",
         "labels": [
           "model-connector"
@@ -6884,7 +6890,7 @@
           "token",
           "ui"
         ],
-        "github_stars": 5805,
+        "github_stars": 5807,
         "category": "context"
       },
       "versions": [
@@ -8642,10 +8648,20 @@
           "en",
           "language"
         ],
-        "github_stars": 829,
+        "github_stars": 832,
         "category": "usage"
       },
       "versions": [
+        {
+          "version": "1.9.115",
+          "publishTimestamp": 1797261426,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-rc.1 || >=0.3.0-0"
+          }
+        },
         {
           "version": "1.9.114",
           "publishTimestamp": 1797249260,
@@ -10927,7 +10943,7 @@
         "directory": "packages/connector/feishu"
       },
       "metadata": {
-        "github_stars": 294887,
+        "github_stars": 294922,
         "category": "im",
         "labels": [
           "official",
@@ -11003,6 +11019,54 @@
           },
           "engines": {
             "dsh": "0.2.3-alpha.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-gemini-notebook",
+      "title": {
+        "en": "DSH Gemini Notebook plugin",
+        "zh": "DSH Gemini Notebook插件"
+      },
+      "description": {
+        "en": "Connects Gemini Notebook (NotebookLM) through a local notebooklm-mcp-cli server: notebooks, sources, grounded queries, research, Studio audio/video/slides, notes, sharing, and downloads. Requires notebooklm-mcp on PATH and a one-time nlm login; queries and notebook content are sent to Google. Tools appear as mcp__gemini-notebook__* and disappear when the plugin is disabled.",
+        "zh": "通过本地 notebooklm-mcp-cli 服务连接 Gemini Notebook（NotebookLM）：笔记本、来源、基于来源的问答、研究、Studio 音频/视频/幻灯片、笔记、分享和下载。需要 PATH 中有 notebooklm-mcp 并先执行一次 nlm login；提问与笔记本内容会发送到 Google。工具以 mcp__gemini-notebook__* 形式提供，停用插件后即消失。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMTciIGhlaWdodD0iMjE3IiB2aWV3Qm94PSIwIDAgMjE3IDIxNyIgZmlsbD0ibm9uZSI+CjxkZWZzPgo8cmFkaWFsR3JhZGllbnQgaWQ9ImduLWJvZHkiIGN4PSIwIiBjeT0iMCIgcj0iMSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgtNjMuMjg4NyAzLjgxMjUgLTUuMzkzNjcgLTg5LjUzMiA4Ny41MDE2IDEwMS4zMzkpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIG9mZnNldD0iMC41NjY2NzQiIHN0b3AtY29sb3I9IiM3NkJCRkYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQTlBOEZGIi8+CjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjEuMjA0MyA0NC40MDE2KSI+CjxwYXRoIGQ9Ik0xMC42MTM1IDkzLjY4NDdDMTAuNjEzNSA5MS4zNDA5IDEwLjYxMzMgOTIuNTM1OCAxMC41OTAzIDkwLjYyNzNNOTUuMzMyMiA5My4yMjIyTDk1LjMzOTggOTMuNjg0N00xMC42MjE3IDkzLjY4NDRMMTAuNTg5OCA4OS40ODVNMTI5LjYyOCA4OS40ODVMMTI5LjYyMiA5My42ODQ0TTEwLjYzMDYgOTMuNjg1NkwxMC41ODk4IDg4LjMxNUMxMC41ODk4IDQ1Ljk1MSA0NC45MzM1IDExLjYwNzQgODcuMjk3NCAxMS42MDc0QzEyOS42NjEgMTEuNjA3NCAxNjQuMDA1IDQ1Ljk1MSAxNjQuMDA1IDg4LjMxNVY5My42ODU2IiBzdHJva2U9IiMzMTg2RkYiIHN0cm9rZS13aWR0aD0iMTkuODI1IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiLz4KPHBhdGggZD0iTTEwLjYxMzUgOTMuNjg0OEMxMC42MTM1IDkxLjM0MSAxMC42MTMzIDkyLjUzNTkgMTAuNTkwMyA5MC42Mjc0TTEwLjYyMTcgOTMuNjg0NUwxMC41ODk4IDg5LjQ4NTFDMTAuNTg5OCA1Ni4zNTk4IDM3Ljk1MTkgMzAuNDI1OCA3MC41NjkgMzAuNDI1OEMxMDMuMTg2IDMwLjQyNTggMTI5LjYyOCA1Ni44Njc5IDEyOS42MjggODkuNDg1MUwxMjkuNjIyIDkzLjY4NDVNMTAuNjMwNiA5My42ODU3TDEwLjU4OTggODguMzE1MSIgc3Ryb2tlPSIjNEZBMEZGIiBzdHJva2Utd2lkdGg9IjE5LjgyNSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIi8+CjxwYXRoIGQ9Ik0xMzkuNTMzIDEyMC43ODJDMTM5LjUzMyAxMjMuOTQxIDEzNi45NzMgMTI2LjUwMSAxMzMuODE0IDEyNi41MDFMMTI1LjQyNyAxMjYuNTAxQzEyMi4yNjkgMTI2LjUwMSAxMTkuNzA4IDEyMy45NDEgMTE5LjcwOCAxMjAuNzgyTDExOS43MDggOTMuNjgzNkwxMzkuNTMzIDkzLjY4MzZMMTM5LjUzMyAxMjAuNzgyWiIgZmlsbD0iIzRGQTBGRiIvPgo8cGF0aCBkPSJNMTczLjg5MyAxMjAuNzgyQzE3My44OTMgMTIzLjk0MSAxNzEuMzMyIDEyNi41MDEgMTY4LjE3NCAxMjYuNTAxTDE1OS43ODYgMTI2LjUwMUMxNTYuNjI4IDEyNi41MDEgMTU0LjA2OCAxMjMuOTQxIDE1NC4wNjggMTIwLjc4MkwxNTQuMDY4IDkzLjY4MzZMMTczLjg5MyA5My42ODM2TDE3My44OTMgMTIwLjc4MloiIGZpbGw9IiMzMTg2RkYiLz4KPHBhdGggZD0iTTUxLjY2MjkgMzkuNjQyNkM4MC44OTkgMzkuNjQyNiAxMDQuNjY1IDYzLjA1ODcgMTA1LjIzMiA5Mi4xNTkySDEwNS4yNTNWMTIwLjc4MkMxMDUuMjUzIDEyMy45NDEgMTAyLjY5MiAxMjYuNTAxIDk5LjUzNCAxMjYuNTAxSDkxLjE0NjNDODcuOTg3OSAxMjYuNTAxIDg1LjQyNzYgMTIzLjk0MSA4NS40Mjc2IDEyMC43ODJWOTMuODQ2N0w4NS40MTk4IDkzLjM4MzhMODUuNDE4OCA5My4zMDM3VjkzLjIyMzZDODUuNDE4NyA3NC41ODExIDcwLjMwNTUgNTkuNDY2OCA1MS42NjI5IDU5LjQ2NjhDNDEuOTc3MSA1OS40NjY5IDM0LjIyODcgNjIuODM3MyAyOC45NjQ3IDY4LjA3NTJDMjMuOTQ4NSA3My4wNjY3IDIwLjY4NTQgODAuMjUyNiAyMC41MDc2IDg5LjI0OUwyMC41NDE4IDkzLjYxMTNIMjAuNTI0MkMyMC41MjQyIDkzLjYzNTMgMjAuNTI1MiA5My42NTk4IDIwLjUyNTIgOTMuNjg0NkgyMC41NTI2VjEyMC43ODNDMjAuNTUyNCAxMjMuOTQxIDE3Ljk5MjEgMTI2LjUwMiAxNC44MzM4IDEyNi41MDJINi40NDcxQzMuMjg4ODUgMTI2LjUwMiAwLjcyODU1IDEyMy45NDEgMC43MjgzNSAxMjAuNzgzVjkzLjc2MDdMMC43MTc2MDggOTMuNzYxN1Y5My43NTk4TDAuNzA4ODE5IDkzLjc2MDdMMC43MDc4NDIgOTMuNjg1NUgwLjcwMDAzQzAuNzAwMDMgOTIuOTE0MSAwLjY5ODY0NCA5Mi41NTIgMC42OTgwNzcgOTIuMzUxNkwwLjY5NTE0NyA5MS45NDYzQzAuNjk0MzEgOTEuODk5OSAwLjY5Mjc0OCA5MS44Mzg0IDAuNjkxMjQxIDkxLjc0OUMwLjY4NzY4MSA5MS41MzggMC42ODM0ODcgOTEuMjM4NCAwLjY3NzU2OSA5MC43NDhDMC42NzA4NTEgOTAuMTkxNCAwLjY3MzYwNCA4OS42MzY4IDAuNjgyNDUyIDg5LjA4NUwwLjY3NjU5MiA4OC4zOTE2TDAuNjk4MDc3IDg4LjM5MDZDMS4wNzY5MSA3NC44MjUgNi4xNTczOSA2Mi44MDE3IDE0Ljk4MTMgNTQuMDIxNUMyNC4yOTc0IDQ0Ljc1MTYgMzcuMjMxOCAzOS42NDI2IDUxLjY2MjkgMzkuNjQyNloiIGZpbGw9IiM3NkJCRkYiLz4KPHBhdGggZD0iTTUxLjY2MjkgMzkuNjQyNkM4MC44OTkgMzkuNjQyNiAxMDQuNjY1IDYzLjA1ODcgMTA1LjIzMiA5Mi4xNTkySDEwNS4yNTNWMTIwLjc4MkMxMDUuMjUzIDEyMy45NDEgMTAyLjY5MiAxMjYuNTAxIDk5LjUzNCAxMjYuNTAxSDkxLjE0NjNDODcuOTg3OSAxMjYuNTAxIDg1LjQyNzYgMTIzLjk0MSA4NS40Mjc2IDEyMC43ODJWOTMuODQ2N0w4NS40MTk4IDkzLjM4MzhMODUuNDE4OCA5My4zMDM3VjkzLjIyMzZDODUuNDE4NyA3NC41ODExIDcwLjMwNTUgNTkuNDY2OCA1MS42NjI5IDU5LjQ2NjhDNDEuOTc3MSA1OS40NjY5IDM0LjIyODcgNjIuODM3MyAyOC45NjQ3IDY4LjA3NTJDMjMuOTQ4NSA3My4wNjY3IDIwLjY4NTQgODAuMjUyNiAyMC41MDc2IDg5LjI0OUwyMC41NDE4IDkzLjYxMTNIMjAuNTI0MkMyMC41MjQyIDkzLjYzNTMgMjAuNTI1MiA5My42NTk4IDIwLjUyNTIgOTMuNjg0NkgyMC41NTI2VjEyMC43ODNDMjAuNTUyNCAxMjMuOTQxIDE3Ljk5MjEgMTI2LjUwMiAxNC44MzM4IDEyNi41MDJINi40NDcxQzMuMjg4ODUgMTI2LjUwMiAwLjcyODU1IDEyMy45NDEgMC43MjgzNSAxMjAuNzgzVjkzLjc2MDdMMC43MTc2MDggOTMuNzYxN1Y5My43NTk4TDAuNzA4ODE5IDkzLjc2MDdMMC43MDc4NDIgOTMuNjg1NUgwLjcwMDAzQzAuNzAwMDMgOTIuOTE0MSAwLjY5ODY0NCA5Mi41NTIgMC42OTgwNzcgOTIuMzUxNkwwLjY5NTE0NyA5MS45NDYzQzAuNjk0MzEgOTEuODk5OSAwLjY5Mjc0OCA5MS44Mzg0IDAuNjkxMjQxIDkxLjc0OUMwLjY4NzY4MSA5MS41MzggMC42ODM0ODcgOTEuMjM4NCAwLjY3NzU2OSA5MC43NDhDMC42NzA4NTEgOTAuMTkxNCAwLjY3MzYwNCA4OS42MzY4IDAuNjgyNDUyIDg5LjA4NUwwLjY3NjU5MiA4OC4zOTE2TDAuNjk4MDc3IDg4LjM5MDZDMS4wNzY5MSA3NC44MjUgNi4xNTczOSA2Mi44MDE3IDE0Ljk4MTMgNTQuMDIxNUMyNC4yOTc0IDQ0Ljc1MTYgMzcuMjMxOCAzOS42NDI2IDUxLjY2MjkgMzkuNjQyNloiIGZpbGw9InVybCgjZ24tYm9keSkiLz4KPC9nPgo8L3N2Zz4K",
+      "homepage": "https://github.com/atorber/dsh-gemini-notebook#readme",
+      "repository": {
+        "url": "https://github.com/atorber/dsh-gemini-notebook"
+      },
+      "metadata": {
+        "keywords": [
+          "deepseek-harness",
+          "dsh",
+          "dsh-plugin",
+          "dsh-bundle",
+          "cordis",
+          "mcp",
+          "model-context-protocol",
+          "notebooklm",
+          "notebooklm-mcp",
+          "gemini-notebook",
+          "google-notebooklm",
+          "ai-agents"
+        ],
+        "github_stars": 0,
+        "category": "docs",
+        "labels": [
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1797261852,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-gemini-notebook",
+            "commit": "2dce3e0804d239378e27a4ab8de321810336ab70"
           }
         }
       ]
@@ -12040,7 +12104,7 @@
           "android",
           "ios"
         ],
-        "github_stars": 936,
+        "github_stars": 938,
         "category": "tools"
       },
       "versions": [
@@ -14369,7 +14433,7 @@
         "directory": "packages/connector/notion"
       },
       "metadata": {
-        "github_stars": 294887,
+        "github_stars": 294922,
         "category": "docs",
         "labels": [
           "official"
@@ -16972,7 +17036,7 @@
         "directory": "packages/connector/tencent-docs"
       },
       "metadata": {
-        "github_stars": 294887,
+        "github_stars": 294922,
         "category": "docs",
         "labels": [
           "official"
@@ -17306,7 +17370,7 @@
           "market",
           "plugin-manager"
         ],
-        "github_stars": 14713,
+        "github_stars": 14720,
         "category": "market"
       },
       "versions": [
@@ -19941,7 +20005,7 @@
           "cordis",
           "plugin"
         ],
-        "github_stars": 3050,
+        "github_stars": 3051,
         "category": "context"
       },
       "versions": [

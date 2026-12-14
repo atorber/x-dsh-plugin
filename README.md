@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-[DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/)（DSH）社区插件索引，由 atorber 维护。当前收录 24 个插件：
+[DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/)（DSH）社区插件索引，由 atorber 维护。当前收录 25 个插件：
 
 | 插件 | 说明 | 分类 | 来源 |
 | --- | --- | --- | --- |
@@ -24,6 +24,7 @@
 | [`@agent-wechat/deepseek-harness-extension`](https://github.com/atorber/agent-wechat) | 微信通道：通过 agent-wechat 守护进程收发微信消息（atorber 的 fork，源码位于仓库子目录） | 即时通讯 | Git |
 | [`@deepseek-ai/dsh-tencent-docs`](https://github.com/deepseek-ai/deepseek-harness) | DSH 官方腾讯文档连接器 | 文档与知识库 | npm |
 | [`@deepseek-ai/dsh-notion`](https://github.com/deepseek-ai/deepseek-harness) | DSH 官方 Notion 连接器 | 文档与知识库 | npm |
+| [`dsh-gemini-notebook`](https://github.com/atorber/dsh-gemini-notebook) | Gemini Notebook / NotebookLM 接入：55 个工具覆盖笔记本、来源、问答、研究、播客 / 视频 / 幻灯片生成，插件页可一键安装 CLI 并登录 | 文档与知识库 | Git |
 | [`dsh-cost-meter`](https://github.com/Han-1413141/dsh-cost-meter) | 会话费用统计：本会话成本、当日费用、历史记录、多厂商计费与订阅额度查询 | 用量统计 | npm |
 | [`dsh-usage-statistics-panel`](https://github.com/HaoyueQin/dsh-usage-statistics-panel) | 用量统计面板：按天 / 小时的 token 趋势、活跃热力图、缓存命中率与按模型统计 | 用量统计 | npm |
 | [`dsh-brief-sidebar`](https://github.com/drscrewdriver/dsh-brief-sidebar) | 会话概要侧栏：待办看板、产物列表与任务面板 | 界面增强 | npm |

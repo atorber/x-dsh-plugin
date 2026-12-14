@@ -1,0 +1,14 @@
+# 插件描述文件：一个插件一个文件。repository 必填；其余字段可选。
+#   repository  插件仓库（https://github.com/<owner>/<repo>）
+#   npm         已发布到 npm 的插件填包名（含 @ 的包名要加引号，如 "@scope/name"）：版本列表来自 npm registry，安装时按包名拉取
+#   path        插件位于仓库子目录时填目录（如 packages/foo）：版本列表来自 Git tag，安装时按 commit + path 拉取；与 npm 互斥
+#   maxVersions  索引中最多保留的版本数（默认取 market.config.yml 的 maxVersions）
+#   category    归入 market.config.yml 中声明的分类
+#   labels      market.config.yml 中声明的标签列表
+#   title / description  市场里显示的名称与简介（string 或 {en, zh}）；不写则取插件自身的 locale 与 package.json
+
+# 未发布到 npm，仓库还没有 release tag：版本来自默认分支上的当前 package.json。
+repository: https://github.com/atorber/dsh-gemini-notebook
+category: docs
+labels:
+  - mcp

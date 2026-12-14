@@ -2,7 +2,7 @@
 
 [简体中文](README.md)
 
-A community plugin index for [DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/) (DSH), maintained by atorber. It currently lists 24 plugins:
+A community plugin index for [DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/) (DSH), maintained by atorber. It currently lists 25 plugins:
 
 | Plugin | Description | Category | Source |
 | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ A community plugin index for [DeepSeek Harness](https://deepseek-harness.github.
 | [`@agent-wechat/deepseek-harness-extension`](https://github.com/atorber/agent-wechat) | WeChat channel through the agent-wechat daemon (atorber's fork; the package lives in a subdirectory) | Instant messaging | Git |
 | [`@deepseek-ai/dsh-tencent-docs`](https://github.com/deepseek-ai/deepseek-harness) | Official DSH connector for Tencent Docs | Documents & notes | npm |
 | [`@deepseek-ai/dsh-notion`](https://github.com/deepseek-ai/deepseek-harness) | Official DSH connector for Notion | Documents & notes | npm |
+| [`dsh-gemini-notebook`](https://github.com/atorber/dsh-gemini-notebook) | Gemini Notebook / NotebookLM integration: 55 tools for notebooks, sources, grounded queries, research, podcast / video / slide generation, with one-click CLI install and login on the plugin page | Documents & notes | Git |
 | [`dsh-cost-meter`](https://github.com/Han-1413141/dsh-cost-meter) | Session cost metering: per-session and daily cost, history, multi-vendor pricing and subscription quotas | Usage & cost | npm |
 | [`dsh-usage-statistics-panel`](https://github.com/HaoyueQin/dsh-usage-statistics-panel) | Usage statistics panel: token trends, activity heatmap, cache hit rate and per-model breakdowns | Usage & cost | npm |
 | [`dsh-brief-sidebar`](https://github.com/drscrewdriver/dsh-brief-sidebar) | Session brief sidebar: todo board, artifact list and task panel | Interface | npm |
