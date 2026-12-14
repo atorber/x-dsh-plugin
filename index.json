@@ -8648,7 +8648,7 @@
           "en",
           "language"
         ],
-        "github_stars": 832,
+        "github_stars": 833,
         "category": "usage"
       },
       "versions": [
@@ -10943,7 +10943,7 @@
         "directory": "packages/connector/feishu"
       },
       "metadata": {
-        "github_stars": 294927,
+        "github_stars": 294929,
         "category": "im",
         "labels": [
           "official",
@@ -12104,7 +12104,7 @@
           "android",
           "ios"
         ],
-        "github_stars": 938,
+        "github_stars": 939,
         "category": "tools"
       },
       "versions": [
@@ -14433,7 +14433,7 @@
         "directory": "packages/connector/notion"
       },
       "metadata": {
-        "github_stars": 294927,
+        "github_stars": 294929,
         "category": "docs",
         "labels": [
           "official"
@@ -17036,7 +17036,7 @@
         "directory": "packages/connector/tencent-docs"
       },
       "metadata": {
-        "github_stars": 294927,
+        "github_stars": 294929,
         "category": "docs",
         "labels": [
           "official"
