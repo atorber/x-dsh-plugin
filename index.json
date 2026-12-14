@@ -10943,7 +10943,7 @@
         "directory": "packages/connector/feishu"
       },
       "metadata": {
-        "github_stars": 294922,
+        "github_stars": 294923,
         "category": "im",
         "labels": [
           "official",
@@ -14433,7 +14433,7 @@
         "directory": "packages/connector/notion"
       },
       "metadata": {
-        "github_stars": 294922,
+        "github_stars": 294923,
         "category": "docs",
         "labels": [
           "official"
@@ -17036,7 +17036,7 @@
         "directory": "packages/connector/tencent-docs"
       },
       "metadata": {
-        "github_stars": 294922,
+        "github_stars": 294923,
         "category": "docs",
         "labels": [
           "official"
