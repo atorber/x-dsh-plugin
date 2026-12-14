@@ -54,12 +54,18 @@ jobs:
       - name: Validate index with the DSH format validator
         run: node scripts/validate.mjs --git-url "git+https://github.com/${{ github.repository }}.git"
       - name: Commit regenerated index
-        # Keeps index.json on the default branch current for Git index sources; the commit is
-        # skipped when nothing changed and never triggers another build ([skip ci]).
+        # Keeps index.json on the default branch current for Git index sources. The branch may
+        # have moved since the checkout (a re-run, or a concurrent run that already committed),
+        # so the regenerated file is applied on top of the current branch before committing.
+        # The commit is skipped when nothing changed and never triggers another build ([skip ci]).
         if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp index.json "$RUNNER_TEMP/index.json"
+          git fetch --quiet origin main
+          git reset --hard --quiet origin/main
+          cp "$RUNNER_TEMP/index.json" index.json
           git add index.json
           if git diff --cached --quiet; then
             echo "index unchanged"
