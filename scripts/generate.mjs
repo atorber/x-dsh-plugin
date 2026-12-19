@@ -505,7 +505,15 @@ function enginesOf(manifest, label) {
 function repositoryDirectory(manifest) {
   const repository = manifest.repository
   if (!isObject(repository) || typeof repository.directory !== 'string' || repository.directory.trim() === '') return undefined
-  return repository.directory.trim()
+  const directory = repository.directory.trim()
+  // The index format accepts only plain relative directories. npm allows "." for a package at the
+  // repository root, which is no directory at all; anything else outside the format is dropped with a warning.
+  if (directory === '.') return undefined
+  if (directory.split('/').some((segment) => segment === '.' || segment === '..' || !/^[A-Za-z0-9._@+-]+$/.test(segment))) {
+    warn(`repository.directory ${JSON.stringify(directory)} is not a relative directory the index format accepts; omitted`)
+    return undefined
+  }
+  return directory
 }
 
 function authorOf(manifest) {
@@ -771,7 +779,13 @@ async function collectNpm(github, spec, options) {
     if (typeof repository.stargazers_count === 'number') sortKeys = { github_stars: repository.stargazers_count }
     const directory = repositoryDirectory(manifest)
     const base = directory === undefined ? '' : `${directory}/`
-    const ref = await publishedCommit(github, source, name, highest.version, manifest)
+    let ref
+    try {
+      ref = await publishedCommit(github, source, name, highest.version, manifest)
+    } catch (error) {
+      ref = repository.default_branch
+      warnings.push(`${name}@${highest.version}: its publish commit is not in ${spec.web} (${error.message}); locale titles and icon read from the default branch`)
+    }
     if (ref === undefined) {
       warnings.push(`${name}@${highest.version}: neither a publish commit nor a release tag found on ${spec.web}; locale titles and icon omitted`)
     } else {
@@ -798,7 +812,8 @@ async function collectNpm(github, spec, options) {
 
 /** Commit an npm version was published from: the manifest's `gitHead`, else the commit of the version's release tag. */
 async function publishedCommit(github, source, name, version, manifest) {
-  if (typeof manifest.gitHead === 'string' && COMMIT_SHA.test(manifest.gitHead)) return manifest.gitHead
+  // A `gitHead` that the repository no longer has (published from an unpushed or forked commit) throws here.
+  if (typeof manifest.gitHead === 'string' && COMMIT_SHA.test(manifest.gitHead)) return (await github.commit(source, manifest.gitHead)).sha
   for (const tag of await github.tags(source)) {
     const match = TAG_VERSION.exec(tag.name)
     if (match === null || (match[1] !== undefined && match[1] !== `${name}@`)) continue

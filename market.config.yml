@@ -28,6 +28,10 @@ metadata:
       title:
         en: Skills
         zh: 技能管理
+    subagents:
+      title:
+        en: Subagents
+        zh: 子智能体
     im:
       title:
         en: Instant messaging
@@ -36,6 +40,10 @@ metadata:
       title:
         en: Documents & notes
         zh: 文档与知识库
+    creative:
+      title:
+        en: Creative & media
+        zh: 创作与媒体
     usage:
       title:
         en: Usage & cost
