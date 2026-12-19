@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-[DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/)（DSH）社区插件索引，由 atorber 维护。当前收录 30 个插件：
+[DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/)（DSH）社区插件索引，由 atorber 维护。当前收录 31 个插件：
 
 | 插件 | 说明 | 分类 | 来源 |
 | --- | --- | --- | --- |
@@ -21,7 +21,7 @@
 | [`@michengai/dsh-skills-manager`](https://github.com/MichengAI/dsh-skills-manager) | 在 DSH 中统一加载并安全管理本机 Agent Skills | 技能管理 | npm |
 | [`@xmanrui/dsh-im`](https://github.com/xmanrui/dsh-im) | 把微信、飞书、企微、钉钉、QQ、Telegram、WhatsApp、Slack、Discord、Matrix 接入 DSH | 即时通讯 | npm |
 | [`@deepseek-ai/dsh-feishu`](https://github.com/deepseek-ai/deepseek-harness) | DSH 官方飞书 / Lark 连接器 | 即时通讯 | npm |
-| [`@agent-wechat/deepseek-harness-extension`](https://github.com/atorber/agent-wechat) | 微信通道：通过 agent-wechat 守护进程收发微信消息（atorber 的 fork，源码位于仓库子目录） | 即时通讯 | Git |
+| [`@atorber/dsh-agent-wechat-extension`](https://github.com/atorber/dsh-agent-wechat-extension) | 微信通道：将微信原生守护进程接入 DSH，按聊天线程路由 Agent 会话，提供微信工具、媒体与通话能力 | 即时通讯 | Git |
 | [`dsh-agent-wechat-client`](https://github.com/atorber/dsh-agent-wechat-client) | agent-wechat 微信客户端界面：在 DSH 独立面板里打开，经同源桥接访问本机 hub，并自动连接桌面端使用的 hub | 即时通讯 | Git |
 | [`@deepseek-ai/dsh-tencent-docs`](https://github.com/deepseek-ai/deepseek-harness) | DSH 官方腾讯文档连接器 | 文档与知识库 | npm |
 | [`@deepseek-ai/dsh-notion`](https://github.com/deepseek-ai/deepseek-harness) | DSH 官方 Notion 连接器 | 文档与知识库 | npm |
@@ -35,6 +35,7 @@
 | [`dsh-better-sidebar`](https://github.com/omdsh-dev/DSH-better-sidebar) | 更好用的侧边栏与底部工作台：开箱即用的开发工作台，可在「设置 → 侧边卡片」高度自定义 | 界面增强 | npm |
 | [`dsh-mobile-plugin`](https://github.com/WNLUO/dsh-mobile-plugin) | DSH 移动端 API 与中继客户端，配合手机 App 远程使用 DSH | 工具与运维 | npm |
 | [`@gehennawu/dsh-service`](https://github.com/gehennawu/dsh-service) | DSH Web 运维面板：安全重启、健康监控、备份与权限维护 | 工具与运维 | npm |
+| [`dsh-mcp-store`](https://github.com/atorber/dsh-mcp-store) | 连接器市场：在 DSH 内浏览、连接与授权 MCP 服务（企业、金融、法律、专利、科研等数据源），统一管理连接、搜索工具与排障 | 工具与运维 | Git |
 | [`dshmarket`](https://github.com/dsh-market/dsh-market) | DSH 内的可视化插件市场：浏览、搜索、一键安装社区插件 | 插件市场 | npm |
 
 ## 在 DSH 中使用

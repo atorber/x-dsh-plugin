@@ -2,7 +2,7 @@
 
 [简体中文](README.md)
 
-A community plugin index for [DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/) (DSH), maintained by atorber. It currently lists 30 plugins:
+A community plugin index for [DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/) (DSH), maintained by atorber. It currently lists 31 plugins:
 
 | Plugin | Description | Category | Source |
 | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ A community plugin index for [DeepSeek Harness](https://deepseek-harness.github.
 | [`@michengai/dsh-skills-manager`](https://github.com/MichengAI/dsh-skills-manager) | Loads and safely manages local Agent Skills in DSH | Skills | npm |
 | [`@xmanrui/dsh-im`](https://github.com/xmanrui/dsh-im) | Connects WeChat, Feishu, WeCom, DingTalk, QQ, Telegram, WhatsApp, Slack, Discord and Matrix to DSH | Instant messaging | npm |
 | [`@deepseek-ai/dsh-feishu`](https://github.com/deepseek-ai/deepseek-harness) | Official DSH connector for Feishu / Lark | Instant messaging | npm |
-| [`@agent-wechat/deepseek-harness-extension`](https://github.com/atorber/agent-wechat) | WeChat channel through the agent-wechat daemon (atorber's fork; the package lives in a subdirectory) | Instant messaging | Git |
+| [`@atorber/dsh-agent-wechat-extension`](https://github.com/atorber/dsh-agent-wechat-extension) | WeChat channel: bridges a WeChat native daemon into DSH with per-thread agent sessions, WeChat tools, media and calls | Instant messaging | Git |
 | [`dsh-agent-wechat-client`](https://github.com/atorber/dsh-agent-wechat-client) | agent-wechat client UI in a dedicated DSH panel: same-origin bridge to a local hub, connected automatically to the desktop app's hub | Instant messaging | Git |
 | [`@deepseek-ai/dsh-tencent-docs`](https://github.com/deepseek-ai/deepseek-harness) | Official DSH connector for Tencent Docs | Documents & notes | npm |
 | [`@deepseek-ai/dsh-notion`](https://github.com/deepseek-ai/deepseek-harness) | Official DSH connector for Notion | Documents & notes | npm |
@@ -35,6 +35,7 @@ A community plugin index for [DeepSeek Harness](https://deepseek-harness.github.
 | [`dsh-better-sidebar`](https://github.com/omdsh-dev/DSH-better-sidebar) | A better sidebar and bottom workbench: an out-of-the-box dev workbench, customizable in Settings → Side card | Interface | npm |
 | [`dsh-mobile-plugin`](https://github.com/WNLUO/dsh-mobile-plugin) | Mobile API and relay client for the DSH mobile app | Tools & operations | npm |
 | [`@gehennawu/dsh-service`](https://github.com/gehennawu/dsh-service) | DSH web operations panel: safe restart, health monitoring, backups and permission maintenance | Tools & operations | npm |
+| [`dsh-mcp-store`](https://github.com/atorber/dsh-mcp-store) | MCP store: browse, connect and authorize MCP services inside DSH (enterprise, financial, legal, patent and research data sources), with connection management, tool search and troubleshooting | Tools & operations | Git |
 | [`dshmarket`](https://github.com/dsh-market/dsh-market) | Visual plugin market inside DSH: browse, search and install community plugins | Plugin market | npm |
 
 ## Use in DSH

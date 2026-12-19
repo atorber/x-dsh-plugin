@@ -1,0 +1,7 @@
+# dsh-mcp-store：DSH 内的连接器市场（MCP 服务 / 数据源目录、连接管理、工具搜索与排障）。
+# npm 上的 0.1.0 是旧包（入口 index.js，早于当前 lib/ 结构，已与仓库默认分支脱节）；
+# 仓库历史标签的 package name 仍是旧名 dsh-mcp-connector，所以不指定 npm，直接从默认分支收录。
+repository: https://github.com/atorber/dsh-mcp-store
+category: tools
+labels:
+  - mcp

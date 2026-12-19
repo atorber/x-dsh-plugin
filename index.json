@@ -166,7 +166,7 @@
           "openai",
           "pi-package"
         ],
-        "github_stars": 9554,
+        "github_stars": 9555,
         "category": "context"
       },
       "versions": [
@@ -2446,11 +2446,11 @@
       "versions": [
         {
           "version": "4.11.0",
-          "publishTimestamp": 1797674365,
+          "publishTimestamp": 1797676441,
           "source": {
             "type": "git",
             "url": "https://github.com/atorber/dsh-agent-wechat-extension",
-            "commit": "30943e54b7ff1311ef1c235c172fe3cbcc7b55dd"
+            "commit": "53f3c1274fc710cd52647c049c3ffa80980947d2"
           }
         }
       ]
@@ -2486,6 +2486,13 @@
         ]
       },
       "versions": [
+        {
+          "version": "0.6.182",
+          "publishTimestamp": 1797685390,
+          "source": {
+            "type": "npm"
+          }
+        },
         {
           "version": "0.6.181",
           "publishTimestamp": 1797654150,
@@ -4429,7 +4436,7 @@
         "url": "https://github.com/omdsh-dev/DSH-better-sidebar"
       },
       "metadata": {
-        "github_stars": 5524,
+        "github_stars": 5525,
         "category": "ui"
       },
       "versions": [
@@ -6893,7 +6900,7 @@
           "model-provider",
           "credits"
         ],
-        "github_stars": 2738,
+        "github_stars": 2742,
         "category": "models",
         "labels": [
           "model-connector"
@@ -8998,7 +9005,7 @@
           "token",
           "ui"
         ],
-        "github_stars": 5655,
+        "github_stars": 5657,
         "category": "context"
       },
       "versions": [
@@ -10796,7 +10803,7 @@
           "en",
           "language"
         ],
-        "github_stars": 861,
+        "github_stars": 862,
         "category": "usage"
       },
       "versions": [
@@ -13141,7 +13148,7 @@
         "directory": "packages/connector/feishu"
       },
       "metadata": {
-        "github_stars": 297399,
+        "github_stars": 297453,
         "category": "im",
         "labels": [
           "official",
@@ -13328,7 +13335,7 @@
           "matrix",
           "ai-office"
         ],
-        "github_stars": 4142,
+        "github_stars": 4146,
         "category": "im",
         "labels": [
           "wechat",
@@ -14298,6 +14305,93 @@
       ]
     },
     {
+      "name": "dsh-mcp-store",
+      "title": {
+        "en": "MCP store",
+        "zh": "连接器市场"
+      },
+      "description": {
+        "en": "Browse the MCP connector marketplace, connect and authorize MCP services, manage connections, search tools, and troubleshoot connections. Supports OAuth, API keys, HTTP, and stdio.",
+        "zh": "浏览 连接器市场，连接与授权 MCP 服务，统一管理连接、搜索工具和排查连接问题。支持 OAuth、API Key、HTTP 和 stdio。"
+      },
+      "homepage": "https://github.com/atorber/dsh-mcp-store#readme",
+      "repository": {
+        "url": "https://github.com/atorber/dsh-mcp-store"
+      },
+      "metadata": {
+        "keywords": [
+          "deepseek-harness",
+          "deepseek",
+          "harness",
+          "dsh",
+          "dsh-plugin",
+          "cordis",
+          "mcp",
+          "mcp-client",
+          "mcp-server",
+          "mcp-store",
+          "mcp-marketplace",
+          "model-context-protocol",
+          "mcp-hub",
+          "mcp-manager",
+          "mcp-registry",
+          "mcp-tools",
+          "mcp-store",
+          "remote-mcp",
+          "streamable-http",
+          "stdio",
+          "connector",
+          "connection",
+          "connection-manager",
+          "marketplace",
+          "plugin",
+          "extension",
+          "integration",
+          "agent-skills",
+          "skill-extension",
+          "ai-tools",
+          "llm-tools",
+          "ai-agents",
+          "oauth",
+          "oauth2",
+          "pkce",
+          "api-key",
+          "json-import",
+          "enterprise-data",
+          "qichacha",
+          "qcc",
+          "tools",
+          "prompts",
+          "连接器市场",
+          "连接器",
+          "连接管理",
+          "技能扩展",
+          "插件",
+          "扩展",
+          "企查查",
+          "data-marketplace",
+          "data-sources",
+          "open-data"
+        ],
+        "github_stars": 0,
+        "category": "tools",
+        "labels": [
+          "mcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797618615,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-mcp-store",
+            "commit": "910f85523e278e285b005e59718d402241903285"
+          }
+        }
+      ]
+    },
+    {
       "name": "dsh-mobile-plugin",
       "title": {
         "en": "Mobile plugin",
@@ -14329,7 +14423,7 @@
           "android",
           "ios"
         ],
-        "github_stars": 1026,
+        "github_stars": 1029,
         "category": "tools"
       },
       "versions": [
@@ -16808,7 +16902,7 @@
         "directory": "packages/connector/notion"
       },
       "metadata": {
-        "github_stars": 297399,
+        "github_stars": 297453,
         "category": "docs",
         "labels": [
           "official"
@@ -18156,7 +18250,7 @@
           "ai-agent",
           "cordis"
         ],
-        "github_stars": 688,
+        "github_stars": 689,
         "category": "skills"
       },
       "versions": [
@@ -19555,7 +19649,7 @@
         "directory": "packages/connector/tencent-docs"
       },
       "metadata": {
-        "github_stars": 297399,
+        "github_stars": 297453,
         "category": "docs",
         "labels": [
           "official"
@@ -19903,7 +19997,7 @@
           "market",
           "plugin-manager"
         ],
-        "github_stars": 15076,
+        "github_stars": 15088,
         "category": "market"
       },
       "versions": [
