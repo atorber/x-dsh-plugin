@@ -7,9 +7,15 @@
 #   labels      market.config.yml 中声明的标签列表
 #   title / description  市场里显示的名称与简介（string 或 {en, zh}）；不写则取插件自身的 locale 与 package.json
 
-# DSH 官方按需子智能体包；仓库标签上没有提交 lib/，因此按 npm 包收录。
-repository: https://github.com/deepseek-ai/deepseek-harness
-npm: "@deepseek-ai/dsh-subagent-claude-code"
-category: subagents
+# lib/ 构建产物已提交到仓库，没有 prepare 脚本，可直接按 Git commit 安装；没有发布标签，收录默认分支的当前版本。
+# 插件 locale 里只有英文标题，这里补上双语名称与简介。
+repository: https://github.com/atorber/dsh-agent-wechat-client
+category: im
 labels:
-  - official
+  - wechat
+title:
+  en: agent-wechat client
+  zh: agent-wechat 客户端
+description:
+  en: "Hosts the agent-wechat WeChat client UI in a dedicated panel opened from the sidebar: connect form, chats, calls and media, with a same-origin bridge to a local hub and automatic connection to the desktop app's hub."
+  zh: "把 agent-wechat 微信客户端界面放进 DSH 的独立面板，从侧边栏打开：连接表单、聊天、通话与媒体保持原样，经同源桥接访问本机 hub，并自动连接桌面端使用的 hub。"

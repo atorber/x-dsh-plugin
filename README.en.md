@@ -19,16 +19,16 @@ A community plugin index for [DeepSeek Harness](https://deepseek-harness.github.
 | [`billion-context`](https://github.com/ranxianglei/billion-context) | Context-compression proxy that carries month-long sessions in small context windows with far fewer tokens | Context & memory | npm |
 | [`@zilliz/memsearch-dsh`](https://github.com/zilliztech/memsearch) | MemSearch: shared markdown memory across agents with capture, on-demand recall and a memory skill | Context & memory | npm |
 | [`@michengai/dsh-skills-manager`](https://github.com/MichengAI/dsh-skills-manager) | Loads and safely manages local Agent Skills in DSH | Skills | npm |
-| [`@deepseek-ai/dsh-subagent-codex`](https://github.com/deepseek-ai/deepseek-harness) | Official DSH Codex subagent: delegates one task to Codex with its native authentication and settings | Subagents | npm |
-| [`@deepseek-ai/dsh-subagent-claude-code`](https://github.com/deepseek-ai/deepseek-harness) | Official DSH Claude Code subagent: delegates one task to Claude Code with its native authentication and settings | Subagents | npm |
 | [`@xmanrui/dsh-im`](https://github.com/xmanrui/dsh-im) | Connects WeChat, Feishu, WeCom, DingTalk, QQ, Telegram, WhatsApp, Slack, Discord and Matrix to DSH | Instant messaging | npm |
 | [`@deepseek-ai/dsh-feishu`](https://github.com/deepseek-ai/deepseek-harness) | Official DSH connector for Feishu / Lark | Instant messaging | npm |
 | [`@agent-wechat/deepseek-harness-extension`](https://github.com/atorber/agent-wechat) | WeChat channel through the agent-wechat daemon (atorber's fork; the package lives in a subdirectory) | Instant messaging | Git |
+| [`dsh-agent-wechat-client`](https://github.com/atorber/dsh-agent-wechat-client) | agent-wechat client UI in a dedicated DSH panel: same-origin bridge to a local hub, connected automatically to the desktop app's hub | Instant messaging | Git |
 | [`@deepseek-ai/dsh-tencent-docs`](https://github.com/deepseek-ai/deepseek-harness) | Official DSH connector for Tencent Docs | Documents & notes | npm |
 | [`@deepseek-ai/dsh-notion`](https://github.com/deepseek-ai/deepseek-harness) | Official DSH connector for Notion | Documents & notes | npm |
 | [`ik-dsh-ima`](https://github.com/ikevss/dsh-ima) | Tencent ima knowledge base: browse in the sidebar, search across libraries and upload files (read and write) | Documents & notes | Git |
 | [`dsh-gemini-notebook`](https://github.com/atorber/dsh-gemini-notebook) | Gemini Notebook / NotebookLM integration: 55 tools for notebooks, sources, grounded queries, research, podcast / video / slide generation, with one-click CLI install and login on the plugin page | Documents & notes | Git |
 | [`dsh-cheso-design`](https://github.com/cheso-ai-platform/dsh-cheso-design) | Turns ideas, files and research into presentations, images, posters, videos and motion graphics with Tencent Cheso | Creative & media | Git |
+| [`@local/sand-ai-console`](https://github.com/atorber/dsh-sand-ai-console) | Sand AI console: create magi-2 video generation tasks, upload reference media, track progress and manage offline batch jobs, with a prompt assistant | Creative & media | Git |
 | [`dsh-cost-meter`](https://github.com/Han-1413141/dsh-cost-meter) | Session cost metering: per-session and daily cost, history, multi-vendor pricing and subscription quotas | Usage & cost | npm |
 | [`dsh-usage-statistics-panel`](https://github.com/HaoyueQin/dsh-usage-statistics-panel) | Usage statistics panel: token trends, activity heatmap, cache hit rate and per-model breakdowns | Usage & cost | npm |
 | [`dsh-brief-sidebar`](https://github.com/drscrewdriver/dsh-brief-sidebar) | Session brief sidebar: todo board, artifact list and task panel | Interface | npm |

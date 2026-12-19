@@ -7,9 +7,6 @@
 #   labels      market.config.yml 中声明的标签列表
 #   title / description  市场里显示的名称与简介（string 或 {en, zh}）；不写则取插件自身的 locale 与 package.json
 
-# DSH 官方按需子智能体包；仓库标签上没有提交 lib/，因此按 npm 包收录。
-repository: https://github.com/deepseek-ai/deepseek-harness
-npm: "@deepseek-ai/dsh-subagent-codex"
-category: subagents
-labels:
-  - official
+# 纯 JavaScript，无需构建，可直接按 Git commit 安装；没有发布标签，收录默认分支的当前版本。
+repository: https://github.com/atorber/dsh-sand-ai-console
+category: creative

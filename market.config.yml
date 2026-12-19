@@ -28,10 +28,6 @@ metadata:
       title:
         en: Skills
         zh: 技能管理
-    subagents:
-      title:
-        en: Subagents
-        zh: 子智能体
     im:
       title:
         en: Instant messaging

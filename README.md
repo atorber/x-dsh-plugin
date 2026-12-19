@@ -19,16 +19,16 @@
 | [`billion-context`](https://github.com/ranxianglei/billion-context) | 上下文压缩代理：用小上下文窗口承载超长会话，显著减少 token 消耗 | 上下文与记忆 | npm |
 | [`@zilliz/memsearch-dsh`](https://github.com/zilliztech/memsearch) | MemSearch：跨 Agent 共享的 Markdown 记忆，支持记录、按需召回与记忆技能 | 上下文与记忆 | npm |
 | [`@michengai/dsh-skills-manager`](https://github.com/MichengAI/dsh-skills-manager) | 在 DSH 中统一加载并安全管理本机 Agent Skills | 技能管理 | npm |
-| [`@deepseek-ai/dsh-subagent-codex`](https://github.com/deepseek-ai/deepseek-harness) | DSH 官方 Codex 子智能体：使用 Codex 原生认证与设置委派单个任务 | 子智能体 | npm |
-| [`@deepseek-ai/dsh-subagent-claude-code`](https://github.com/deepseek-ai/deepseek-harness) | DSH 官方 Claude Code 子智能体：使用 Claude Code 原生认证与设置委派单个任务 | 子智能体 | npm |
 | [`@xmanrui/dsh-im`](https://github.com/xmanrui/dsh-im) | 把微信、飞书、企微、钉钉、QQ、Telegram、WhatsApp、Slack、Discord、Matrix 接入 DSH | 即时通讯 | npm |
 | [`@deepseek-ai/dsh-feishu`](https://github.com/deepseek-ai/deepseek-harness) | DSH 官方飞书 / Lark 连接器 | 即时通讯 | npm |
 | [`@agent-wechat/deepseek-harness-extension`](https://github.com/atorber/agent-wechat) | 微信通道：通过 agent-wechat 守护进程收发微信消息（atorber 的 fork，源码位于仓库子目录） | 即时通讯 | Git |
+| [`dsh-agent-wechat-client`](https://github.com/atorber/dsh-agent-wechat-client) | agent-wechat 微信客户端界面：在 DSH 独立面板里打开，经同源桥接访问本机 hub，并自动连接桌面端使用的 hub | 即时通讯 | Git |
 | [`@deepseek-ai/dsh-tencent-docs`](https://github.com/deepseek-ai/deepseek-harness) | DSH 官方腾讯文档连接器 | 文档与知识库 | npm |
 | [`@deepseek-ai/dsh-notion`](https://github.com/deepseek-ai/deepseek-harness) | DSH 官方 Notion 连接器 | 文档与知识库 | npm |
 | [`ik-dsh-ima`](https://github.com/ikevss/dsh-ima) | 腾讯 ima 知识库接入：侧边栏浏览、跨库搜正文、上传文件（能读也能写） | 文档与知识库 | Git |
 | [`dsh-gemini-notebook`](https://github.com/atorber/dsh-gemini-notebook) | Gemini Notebook / NotebookLM 接入：55 个工具覆盖笔记本、来源、问答、研究、播客 / 视频 / 幻灯片生成，插件页可一键安装 CLI 并登录 | 文档与知识库 | Git |
 | [`dsh-cheso-design`](https://github.com/cheso-ai-platform/dsh-cheso-design) | 使用腾讯 Cheso 创意平台，把灵感、文件与调研变成 PPT、图片、海报、视频与动效 | 创作与媒体 | Git |
+| [`@local/sand-ai-console`](https://github.com/atorber/dsh-sand-ai-console) | Sand AI 控制台：创建 magi-2 视频生成任务、上传参考素材、跟踪进度、管理离线批量任务，附提示词助手 | 创作与媒体 | Git |
 | [`dsh-cost-meter`](https://github.com/Han-1413141/dsh-cost-meter) | 会话费用统计：本会话成本、当日费用、历史记录、多厂商计费与订阅额度查询 | 用量统计 | npm |
 | [`dsh-usage-statistics-panel`](https://github.com/HaoyueQin/dsh-usage-statistics-panel) | 用量统计面板：按天 / 小时的 token 趋势、活跃热力图、缓存命中率与按模型统计 | 用量统计 | npm |
 | [`dsh-brief-sidebar`](https://github.com/drscrewdriver/dsh-brief-sidebar) | 会话概要侧栏：待办看板、产物列表与任务面板 | 界面增强 | npm |
