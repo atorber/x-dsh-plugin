@@ -7,9 +7,10 @@
 #   labels      market.config.yml 中声明的标签列表
 #   title / description  市场里显示的名称与简介（string 或 {en, zh}）；不写则取插件自身的 locale 与 package.json
 
-# 用户 fork（上游 agent-wechat/agent-wechat 不公开）；插件源码在子目录，未发布到 npm。
-repository: https://github.com/atorber/agent-wechat
-path: packages/deepseek-harness-extension
+# 独立仓库（从 agent-wechat monorepo 的 packages/deepseek-harness-extension 拆出）；未发布到 npm。
+# dist/index.js 与 vendor/shared/dist 已提交，@agent-wechat/shared 用 file: 依赖，可按 Git commit 直接安装；无发布标签，收录默认分支当前版本。
+# 名称与简介取自仓库自身的 locale/en.json、locale/zh.json，故不重复声明。
+repository: https://github.com/atorber/dsh-agent-wechat-extension
 category: im
 labels:
   - wechat

@@ -139,41 +139,6 @@
   },
   "plugins": [
     {
-      "name": "@agent-wechat/deepseek-harness-extension",
-      "title": {
-        "en": "WeChat channel",
-        "zh": "微信通道"
-      },
-      "description": {
-        "en": "Bridges a WeChat native daemon into this Harness: per-thread agent sessions, WeChat tools, media, and calls.",
-        "zh": "将微信原生守护进程接入本 Harness：按聊天线程路由 Agent 会话，提供微信工具、媒体与通话能力。"
-      },
-      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPCEtLSBPcmlnaW5hbCBhcnR3b3JrIGZvciB0aGUgYWdlbnQtd2VjaGF0IERlZXBTZWVrIEhhcm5lc3MgZXh0ZW5zaW9uLiAtLT4KICA8cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHJ4PSIxNCIgZmlsbD0iIzFBQUQxOSIvPgogIDxwYXRoIGQ9Ik0zMiAxNGMtOS40IDAtMTcgNi4zLTE3IDE0IDAgNC41IDIuNiA4LjUgNi42IDExLjEtLjMgMS41LTEuMSAzLjQtMi40IDQuOSAyLjktLjQgNS41LTEuNiA3LjMtMi43IDEuNy41IDMuNi43IDUuNS43IDkuNCAwIDE3LTYuMyAxNy0xNHMtNy42LTE0LTE3LTE0eiIgZmlsbD0iI2ZmZiIvPgogIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjciIHI9IjIuNCIgZmlsbD0iIzFBQUQxOSIvPgogIDxjaXJjbGUgY3g9IjM4IiBjeT0iMjciIHI9IjIuNCIgZmlsbD0iIzFBQUQxOSIvPgo8L3N2Zz4K",
-      "repository": {
-        "url": "https://github.com/atorber/agent-wechat",
-        "directory": "packages/deepseek-harness-extension"
-      },
-      "metadata": {
-        "github_stars": 0,
-        "category": "im",
-        "labels": [
-          "wechat"
-        ]
-      },
-      "versions": [
-        {
-          "version": "4.11.0",
-          "publishTimestamp": 1797626518,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/atorber/agent-wechat",
-            "commit": "c76e556ef97d41cffb0c3dd3f7cd09f9168f0483",
-            "path": "packages/deepseek-harness-extension"
-          }
-        }
-      ]
-    },
-    {
       "name": "billion-context",
       "title": {
         "en": "Billion Context",
@@ -201,7 +166,7 @@
           "openai",
           "pi-package"
         ],
-        "github_stars": 9543,
+        "github_stars": 9555,
         "category": "context"
       },
       "versions": [
@@ -2458,6 +2423,39 @@
       ]
     },
     {
+      "name": "@atorber/dsh-agent-wechat-extension",
+      "title": {
+        "en": "WeChat channel",
+        "zh": "微信通道"
+      },
+      "description": {
+        "en": "Bridges a WeChat native daemon into this Harness: per-thread agent sessions, WeChat tools, media, and calls.",
+        "zh": "将微信原生守护进程接入本 Harness：按聊天线程路由 Agent 会话，提供微信工具、媒体与通话能力。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPCEtLSBPcmlnaW5hbCBhcnR3b3JrIGZvciB0aGUgYWdlbnQtd2VjaGF0IERlZXBTZWVrIEhhcm5lc3MgZXh0ZW5zaW9uLiAtLT4KICA8cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHJ4PSIxNCIgZmlsbD0iIzFBQUQxOSIvPgogIDxwYXRoIGQ9Ik0zMiAxNGMtOS40IDAtMTcgNi4zLTE3IDE0IDAgNC41IDIuNiA4LjUgNi42IDExLjEtLjMgMS41LTEuMSAzLjQtMi40IDQuOSAyLjktLjQgNS41LTEuNiA3LjMtMi43IDEuNy41IDMuNi43IDUuNS43IDkuNCAwIDE3LTYuMyAxNy0xNHMtNy42LTE0LTE3LTE0eiIgZmlsbD0iI2ZmZiIvPgogIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjciIHI9IjIuNCIgZmlsbD0iIzFBQUQxOSIvPgogIDxjaXJjbGUgY3g9IjM4IiBjeT0iMjciIHI9IjIuNCIgZmlsbD0iIzFBQUQxOSIvPgo8L3N2Zz4K",
+      "repository": {
+        "url": "https://github.com/atorber/dsh-agent-wechat-extension"
+      },
+      "metadata": {
+        "github_stars": 0,
+        "category": "im",
+        "labels": [
+          "wechat"
+        ]
+      },
+      "versions": [
+        {
+          "version": "4.11.0",
+          "publishTimestamp": 1797674365,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/atorber/dsh-agent-wechat-extension",
+            "commit": "30943e54b7ff1311ef1c235c172fe3cbcc7b55dd"
+          }
+        }
+      ]
+    },
+    {
       "name": "dsh-agy-link",
       "title": {
         "en": "Antigravity Link",
@@ -2481,7 +2479,7 @@
           "agy",
           "gemini"
         ],
-        "github_stars": 346,
+        "github_stars": 347,
         "category": "models",
         "labels": [
           "model-connector"
@@ -6895,7 +6893,7 @@
           "model-provider",
           "credits"
         ],
-        "github_stars": 2732,
+        "github_stars": 2737,
         "category": "models",
         "labels": [
           "model-connector"
@@ -9000,7 +8998,7 @@
           "token",
           "ui"
         ],
-        "github_stars": 5651,
+        "github_stars": 5655,
         "category": "context"
       },
       "versions": [
@@ -10798,7 +10796,7 @@
           "en",
           "language"
         ],
-        "github_stars": 860,
+        "github_stars": 861,
         "category": "usage"
       },
       "versions": [
@@ -13143,7 +13141,7 @@
         "directory": "packages/connector/feishu"
       },
       "metadata": {
-        "github_stars": 297324,
+        "github_stars": 297393,
         "category": "im",
         "labels": [
           "official",
@@ -13330,7 +13328,7 @@
           "matrix",
           "ai-office"
         ],
-        "github_stars": 4137,
+        "github_stars": 4141,
         "category": "im",
         "labels": [
           "wechat",
@@ -14309,7 +14307,7 @@
         "en": "Connect your phone or tablet to this computer's DSH: conversations, file transfer and plugin management on mobile.",
         "zh": "把手机、平板接上这台电脑的 DSH：对话、文件转发、插件管理都在手上。"
       },
-      "icon": "https://raw.githubusercontent.com/WNLUO/dsh-mobile-plugin/02fcdaf1bb0a9c51d69ccb7f76425dde64748367/icon.png",
+      "icon": "https://raw.githubusercontent.com/WNLUO/dsh-mobile-plugin/bc7e583394fa53ba9809f84bcba07199d0003b81/icon.png",
       "homepage": "https://github.com/WNLUO/dsh-mobile-plugin#readme",
       "repository": {
         "url": "https://github.com/WNLUO/dsh-mobile-plugin"
@@ -14331,10 +14329,20 @@
           "android",
           "ios"
         ],
-        "github_stars": 1024,
+        "github_stars": 1026,
         "category": "tools"
       },
       "versions": [
+        {
+          "version": "0.5.205",
+          "publishTimestamp": 1797665626,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 || ^0.3.0-0"
+          }
+        },
         {
           "version": "0.5.204",
           "publishTimestamp": 1797623943,
@@ -16800,7 +16808,7 @@
         "directory": "packages/connector/notion"
       },
       "metadata": {
-        "github_stars": 297324,
+        "github_stars": 297393,
         "category": "docs",
         "labels": [
           "official"
@@ -18148,7 +18156,7 @@
           "ai-agent",
           "cordis"
         ],
-        "github_stars": 687,
+        "github_stars": 688,
         "category": "skills"
       },
       "versions": [
@@ -19547,7 +19555,7 @@
         "directory": "packages/connector/tencent-docs"
       },
       "metadata": {
-        "github_stars": 297324,
+        "github_stars": 297393,
         "category": "docs",
         "labels": [
           "official"
@@ -19895,7 +19903,7 @@
           "market",
           "plugin-manager"
         ],
-        "github_stars": 15056,
+        "github_stars": 15073,
         "category": "market"
       },
       "versions": [
@@ -22658,7 +22666,7 @@
           "cordis",
           "plugin"
         ],
-        "github_stars": 3085,
+        "github_stars": 3087,
         "category": "context"
       },
       "versions": [
