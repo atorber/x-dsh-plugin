@@ -166,7 +166,7 @@
           "openai",
           "pi-package"
         ],
-        "github_stars": 9555,
+        "github_stars": 9554,
         "category": "context"
       },
       "versions": [
@@ -6893,7 +6893,7 @@
           "model-provider",
           "credits"
         ],
-        "github_stars": 2737,
+        "github_stars": 2738,
         "category": "models",
         "labels": [
           "model-connector"
@@ -13141,7 +13141,7 @@
         "directory": "packages/connector/feishu"
       },
       "metadata": {
-        "github_stars": 297393,
+        "github_stars": 297399,
         "category": "im",
         "labels": [
           "official",
@@ -13328,7 +13328,7 @@
           "matrix",
           "ai-office"
         ],
-        "github_stars": 4141,
+        "github_stars": 4142,
         "category": "im",
         "labels": [
           "wechat",
@@ -16808,7 +16808,7 @@
         "directory": "packages/connector/notion"
       },
       "metadata": {
-        "github_stars": 297393,
+        "github_stars": 297399,
         "category": "docs",
         "labels": [
           "official"
@@ -19555,7 +19555,7 @@
         "directory": "packages/connector/tencent-docs"
       },
       "metadata": {
-        "github_stars": 297393,
+        "github_stars": 297399,
         "category": "docs",
         "labels": [
           "official"
@@ -19903,7 +19903,7 @@
           "market",
           "plugin-manager"
         ],
-        "github_stars": 15073,
+        "github_stars": 15076,
         "category": "market"
       },
       "versions": [
